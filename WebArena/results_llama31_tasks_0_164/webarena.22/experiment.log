@@ -1,0 +1,68 @@
+2026-05-14 23:06:12,445 - 114978 - browsergym.experiments.loop - WARNING - Exception uncaught by agent or environment in task webarena.22.
+PermissionDeniedError:
+Error code: 403 - {'error': {'code': 'unsupported_country_region_territory', 'message': 'Country, region, or territory not supported', 'param': None, 'type': 'request_forbidden'}}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/browsergym/experiments/loop.py", line 441, in run
+    step_info.from_step(env, action, obs_preprocessor=agent.obs_preprocessor)
+  File "/usr/local/lib/python3.12/dist-packages/browsergym/experiments/loop.py", line 190, in from_step
+    self.obs, self.reward, self.terminated, self.truncated, env_info = env.step(action)
+                                                                       ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/gymnasium/wrappers/common.py", line 124, in step
+    observation, reward, terminated, truncated, info = self.env.step(action)
+                                                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/gymnasium/wrappers/common.py", line 392, in step
+    return super().step(action)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/gymnasium/core.py", line 327, in step
+    return self.env.step(action)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/JitRL/WebArena/run.py", line 429, in patched_step
+    obs, reward, terminated, truncated, info = _original_step(self, action)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/browsergym/core/env.py", line 465, in step
+    return self.post_step(info)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/browsergym/core/env.py", line 511, in post_step
+    reward, done, user_message, task_info = self._task_validate()
+                                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/browsergym/core/env.py", line 545, in _task_validate
+    reward, done, user_message, info = self.task.validate(self.page, self.chat.messages)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/browsergym/webarena/task.py", line 201, in validate
+    score = self.evaluator(
+            ^^^^^^^^^^^^^^^
+  File "<@beartype(webarena.evaluation_harness.evaluators.EvaluatorComb.__call__) at 0x788c9e4a6020>", line 115, in __call__
+  File "/usr/local/lib/python3.12/dist-packages/webarena/evaluation_harness/evaluators.py", line 359, in __call__
+    cur_score = evaluator(trajectory, config_file, page, client)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/webarena/evaluation_harness/evaluators.py", line 159, in __call__
+    score = 1.0 * self.ua_match(
+                  ^^^^^^^^^^^^^^
+  File "<@beartype(webarena.evaluation_harness.evaluators.StringEvaluator.ua_match) at 0x788c9e4a59e0>", line 69, in ua_match
+  File "/usr/local/lib/python3.12/dist-packages/webarena/evaluation_harness/evaluators.py", line 121, in ua_match
+    return llm_ua_match(pred, ref, intent)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/webarena/evaluation_harness/helper_functions.py", line 196, in llm_ua_match
+    response = generate_from_openai_chat_completion(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/webarena/llms/providers/openai_utils.py", line 75, in wrapper
+    raise e
+  File "/usr/local/lib/python3.12/dist-packages/webarena/llms/providers/openai_utils.py", line 55, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/webarena/llms/providers/openai_utils.py", line 258, in generate_from_openai_chat_completion
+    response = client.chat.completions.create(# type: ignore
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/openai/_utils/_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/openai/resources/chat/completions/completions.py", line 1147, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/openai/_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/openai/_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.PermissionDeniedError: Error code: 403 - {'error': {'code': 'unsupported_country_region_territory', 'message': 'Country, region, or territory not supported', 'param': None, 'type': 'request_forbidden'}}
+

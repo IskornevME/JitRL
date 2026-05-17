@@ -46,6 +46,38 @@ def extract_response(action: str) -> str:
     return result
 
 
+def write_failed_eval_and_return(
+    result_dir: str,
+    llm_eval: str,
+    task_id: str,
+    reason: str,
+    gt: int = 0,
+):
+    """Write an autoeval failure file and return the standard evaluation tuple.
+
+    This is used for hard runtime failures where post-hoc LLM evaluation
+    must not be allowed to turn a crashed run into a success.
+    """
+    eval_info = [{
+        "idx": task_id,
+        "gt": gt,
+        "rm": False,
+        "thoughts": reason,
+        "uid": task_id,
+    }]
+
+    safe_model_name = llm_eval.replace("/", "_")
+    output_eval_path = os.path.join(result_dir, f"{safe_model_name}_autoeval.json")
+
+    with open(output_eval_path, "w", encoding="utf-8") as f:
+        json.dump(eval_info, f, indent=4)
+
+    print(f"[EVAL GUARD] Marking run as failure: {reason}")
+    print(f"[EVAL GUARD] Wrote failure eval to: {output_eval_path}")
+
+    return eval_info, False
+
+
 def process_sample(
     idx: str, traj_info: dict, log_save_path,
     model: str, eval_version: str, ground_truth: str, user_instruction: str,
@@ -250,6 +282,38 @@ def evaluate_trajectory_direct(result_dir: str, llm_eval: str = "gpt-4o", prompt
                         reference_answer_raw_annotation = ref_answers[key]
                         break
 
+    # -------------------------------------------------------------------------
+    # HARD FAILURE GUARD
+    # -------------------------------------------------------------------------
+    # If the agent crashed during action generation / environment interaction,
+    # we must not allow post-hoc LLM evaluation to convert this run into success.
+    # This is especially important for context overflow errors with small-context
+    # models such as Llama-2-7b-chat.
+    log_path = os.path.join(result_dir, "experiment.log")
+    if os.path.exists(log_path):
+        with open(log_path, "r", encoding="utf-8", errors="ignore") as f:
+            log_text = f.read()
+
+        fatal_markers = [
+            "FATAL ERROR",
+            "Context length exceeded",
+            "TokenLimitExceededError",
+            "openai.BadRequestError",
+            "maximum context length is",
+            "Exception uncaught by agent or environment",
+        ]
+
+        matched_marker = next((m for m in fatal_markers if m in log_text), None)
+
+        if matched_marker is not None:
+            return write_failed_eval_and_return(
+                result_dir=result_dir,
+                llm_eval=llm_eval,
+                task_id=config["task_id"],
+                reason=f"Fatal runtime error detected in experiment.log: {matched_marker}",
+                gt=0,
+            )
+
     # Try to load response from states.json first (more reliable)
     states_path = os.path.join(result_dir, "states.json")
     response = ""
@@ -285,6 +349,21 @@ def evaluate_trajectory_direct(result_dir: str, llm_eval: str = "gpt-4o", prompt
             print(f"Evaluating response (from experiment.log): {response[:100] if len(response) > 100 else response}")
         else:
             print("Warning: Neither states.json nor experiment.log found")
+
+    # -------------------------------------------------------------------------
+    # FINAL ANSWER GUARD FOR STRING_MATCH TASKS
+    # -------------------------------------------------------------------------
+    # For string_match tasks, success requires a final textual answer from the
+    # agent, normally via send_msg_to_user(...). If no such response exists, the
+    # run should be failed instead of asking an LLM evaluator to judge `None`.
+    if "string_match" in eval_types and not str(response).strip():
+        return write_failed_eval_and_return(
+            result_dir=result_dir,
+            llm_eval=llm_eval,
+            task_id=config["task_id"],
+            reason="No final send_msg_to_user response found for string_match task.",
+            gt=0,
+        )
 
     # Load trajectory log for other info
     log_path = os.path.join(result_dir, "experiment.log")

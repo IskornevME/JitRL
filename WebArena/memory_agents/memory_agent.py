@@ -305,7 +305,7 @@ class BrowserGymMemoryAgent(Agent):
         # exploration_prob = self.calculate_exploration_probability(nearest_trajectories, action_rewards)
         exploration_prob = 0.05
         
-        alpha = 1
+        alpha = 5
         new_actions_added = False
 
         # Step 5: For candidate actions not in history, assign exploration reward
@@ -915,7 +915,7 @@ Start your response with {{ and end with }}. Nothing else."""
                     model=self.args.llm_model,
                     sys_prompt=sys_prompt,
                     prompt=current_user_prompt,
-                    max_tokens=4000,
+                    max_tokens=getattr(self.args, "action_max_tokens", 768),
                     temperature=self.args.llm_temperature,
                     top_logprobs=top_logprobs,
                     response_format=response_format,
@@ -1116,6 +1116,7 @@ Start your response with {{ and end with }}. Nothing else."""
             screenshots_dir = str(Path(self._exp_args.exp_dir))
             print(f"[INFO] Using screenshots from: {screenshots_dir}")
 
+        # Хард-код Similarity threshold (r) и Retrieval neighbors (k) 
         updated_options_with_logits = self.update_scores(state_node, options_with_logits, k=10, r=0.8, memory_text=memory_text2, current_url=url, screenshots_dir=screenshots_dir)
 
         # Get normalized action for best option

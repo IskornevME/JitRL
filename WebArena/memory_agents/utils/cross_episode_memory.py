@@ -554,6 +554,7 @@ class CrossEpisodeMemory:
             # Since we already filtered by URL in Step 1, state similarity is 1
             state_sim = 1.0
 
+            # Хард-код весов History weight / Task weight для близости
             similarity = 0.7 * history_sim + 0.3 * task_sim
 
             # Calculate discounted return using stored future rewards and current gamma

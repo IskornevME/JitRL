@@ -271,6 +271,7 @@ def parse_args():
         type=int, default=3, help='Number of top-k most relevant history entries to retrieve.'
     )
     
+    # Не используется, итоговый трешхолд для состояний захардкожен
     parser.add_argument(
         '--retrieval_threshold',
         type=float, default=0.1, help='Similarity threshold for retrieving relevant history entries.'
@@ -336,6 +337,7 @@ def parse_args():
         default=True, action=argparse.BooleanOptionalAction, help='Save memory at the end of each episode. When False, memory retrieval still works but no new memories are saved.'
     )
 
+    # Насоклько именно сами исходные задачи близки друг к другу
     parser.add_argument(
         '--task_similarity_threshold',
         type=float, default=0.27,
@@ -360,6 +362,12 @@ def parse_args():
         '--result_dir',
         type=str, default='results',
         help='Directory to save experiment results. Default: "results"'
+    )
+    parser.add_argument(
+        "--action_max_tokens",
+        type=int,
+        default=768,
+        help="Max new tokens for action generation. Keep this small for Llama-2-7b-chat.",
     )
 
     return parser.parse_args()

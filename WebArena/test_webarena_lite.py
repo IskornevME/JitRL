@@ -242,7 +242,7 @@ def run_task(task_id, model, max_steps=15, log_file=None, llm_eval=None, llm_ext
              use_screenshot_action=False, use_screenshot_eval=False, disable_memory=False,
              use_llm_success_eval=False, run_id=None, agent_type='memory', task_timeout=600,
              task_similarity_threshold=0.27, repeat_runs=1, logit_mode='verbalized',
-             result_dir='results', save_html=False, no_save_memory=False):
+             result_dir='results', save_html=False, no_save_memory=False, action_max_tokens=768):
     """Run a single task and return success status.
 
     Args:
@@ -312,6 +312,8 @@ def run_task(task_id, model, max_steps=15, log_file=None, llm_eval=None, llm_ext
 
     # Add result_dir parameter
     cmd.extend(["--result_dir", result_dir])
+
+    cmd.extend(["--action_max_tokens", str(action_max_tokens)])
 
     # Add save_html parameter if specified
     if save_html:
@@ -507,6 +509,7 @@ def run_task_wrapper(args_dict):
     result_dir = args_dict.get('result_dir', 'results')
     save_html = args_dict.get('save_html', False)
     no_save_memory = args_dict.get('no_save_memory', False)
+    action_max_tokens = args_dict.get('action_max_tokens', 768)
 
     # Check if this task has already succeeded (thread-safe)
     # Only skip if early stopping is enabled (no_early_stop=False)
@@ -529,7 +532,7 @@ def run_task_wrapper(args_dict):
                      use_screenshot_action, use_screenshot_eval, disable_memory,
                      use_llm_success_eval, repeat_idx + 1, agent_type, task_timeout,
                      task_similarity_threshold, repeat_runs=repeat_runs, logit_mode=logit_mode,
-                     result_dir=result_dir, save_html=save_html, no_save_memory=no_save_memory)
+                     result_dir=result_dir, save_html=save_html, no_save_memory=no_save_memory, action_max_tokens=action_max_tokens)
     task_duration = time.time() - task_start
 
     # Handle multiple results from run.py (when repeat_runs > 1)
@@ -727,6 +730,12 @@ def main():
                        help='Directory to save experiment results. Default: "results"')
     parser.add_argument('--save_html', action='store_true',
                        help='Save HTML content of each step to txt files. Requires --use_html to be effective.')
+    parser.add_argument(
+        "--action_max_tokens",
+        type=int,
+        default=768,
+        help="Max new tokens for action generation.",
+    )
     args = parser.parse_args()
 
     # Auto-determine whether to use separate logs based on agent type
