@@ -11,13 +11,37 @@ except ImportError:
 
 def parse_args():
     parser = argparse.ArgumentParser()
+
+
+    parser.add_argument("--benchmark", type=str, default="jericho",
+                    choices=["jericho", "alfworld", "sciworld"])
     
+    parser.add_argument("--alfworld_config", type=str, default=None)
+    parser.add_argument("--alfworld_split", type=str, default="eval_out_of_distribution")
+
+    parser.add_argument(
+        "--alfworld_task_manifest",
+        type=str,
+        default=None,
+        help=(
+            "Path to a JSON file with deterministic ALFWorld game_file order. "
+            "If the file exists, it is loaded. If it does not exist, it is created."
+        ),
+    )
+
+    parser.add_argument(
+        "--rebuild_alfworld_task_manifest",
+        default=False,
+        action=argparse.BooleanOptionalAction,
+        help="Rebuild ALFWorld task manifest even if it already exists.",
+    )
+        
     # Game
     parser.add_argument('--rom_path', default='jericho-games/', type=str, help="Path to the directory containing game ROMs.")
     parser.add_argument('--game_name', default='library', type=str, help="Name of the game to play (e.g., 'zork1', 'library').")
 
     parser.add_argument('--output_path', default='output', type=str, help="Base directory for all output, logs, and outputs.") 
-    parser.add_argument('--env_step_limit', default=50, type=int, help="Maximum number of steps per game episode.")
+    parser.add_argument('--env_step_limit', default=40, type=int, help="Maximum number of steps per game episode.")
     parser.add_argument('--seed', default=0, type=int, help="Random seed for reproducibility. If None, a random seed is used.")
 
     # LLM
@@ -26,10 +50,23 @@ def parse_args():
     parser.add_argument('--top_actions', default=3, type=int, help="Number of potential action.")
     parser.add_argument('--llm_temperature', default=0.8, type=float, help="Temperature for the agent's LLM.")
     parser.add_argument('--max_memory', default=30, type=int, help="Maximum number of past states to keep in memory for the agent.")
-    parser.add_argument('--gamma', default=0.5, type=float, help="Discount factor for computing returns in cross-episode memory.")
+    parser.add_argument('--gamma', default=0.1, type=float, help="Discount factor for computing returns in cross-episode memory.")
     parser.add_argument('--max_trajectory_window', default=5, type=int, help="Maximum window size for trajectory comparison (uses sliding window for longer trajectories).")
-    parser.add_argument('--exploration_rate', default=0.65, type=float, help="Exploration rate parameter for adjusting confidence calculation in action selection.")
+    parser.add_argument('--exploration_rate', default=0.1, type=float, help="Exploration rate parameter for adjusting confidence calculation in action selection.")
     parser.add_argument('--use_history_prompt', default=True, action=argparse.BooleanOptionalAction, help="Use history-based prompt generation that compares with top-scoring episodes (recommended).")
+
+    parser.add_argument(
+        '--action_max_tokens',
+        default=512,
+        type=int,
+        help='Maximum output tokens for action generation.'
+    )
+    parser.add_argument(
+        '--eval_traj_max_tokens',
+        default=768,
+        type=int,
+        help='Maximum output tokens for trajectory evaluation.'
+    )
 
     # Debug options
     parser.add_argument('--debug_info', default=False, action=argparse.BooleanOptionalAction, help='Print detailed info updates during game episodes.')
@@ -38,12 +75,21 @@ def parse_args():
     # Evaluation parameters
     parser.add_argument('--agent_type', type=str, default='memory', choices=['memory', 'our', 'naive', 'awm'], help='Method to evaluate.')
 
-    parser.add_argument('--eval_runs', type=int, default=50, help='Number of episodes to run for statistical evaluation.')
+    parser.add_argument('--eval_runs', type=int, default=50, help='Number of episodes to run for statistical evaluation. For ALFWorld, set -1 to run the full selected split.')
+    parser.add_argument(
+        '--repeat',
+        type=int,
+        default=5,
+        help=(
+            'For ALFWorld WebArena-style evaluation: number of consecutive '
+            'attempts for each task. Memory is not cleared between attempts or tasks.'
+        ),
+    )
     parser.add_argument('--evol_temperature', default=0.8, type=float, help="Temperature for the evolutionary's LLM.")
 
     # Memory agent parameters
     parser.add_argument('--retrieval_top_k', type=int, default=10, help='Number of top-k most similar trajectories to retrieve from cross-episode memory.')
-    parser.add_argument('--retrieval_threshold', type=float, default=0.95, help='Similarity threshold for retrieving relevant history entries.')
+    parser.add_argument('--retrieval_threshold', type=float, default=0.75, help='Similarity threshold for retrieving relevant history entries.')
 
     # Evolutionary parameters (used by EvolutionaryPrompter and for 'evolved' evaluation)
     parser.add_argument('--evolution_llm_model', default='google/gemini-2.5-flash-preview-09-2025', type=str, help='LLM model for the evolutionary operator.')

@@ -1,7 +1,18 @@
+'''
+MemoryAgent для AlfWorld:
+1. Не вызывает generate_history_summary на каждом шаге.
+2. Передает task-conditioned state в prompt.
+3. Просит LLM выбрать top_actions команд строго из REFERENCE ACTIONS.
+4. Исправляет мелкие форматные ошибки в actions.
+5. Выкидывает invalid actions.
+6. Не дает retrieved memory actions попасть в candidate set, если их нет в текущем admissible_commands.
+7. Сохраняет canonical action в game_history.
+'''
 import math
 import random
 import os
 import time
+import difflib
 from .openai_helpers import chat_completion_with_retries
 from .cross_episode_memory import CrossEpisodeMemory
 from .utils import generate_trajectory_summary, generate_history_summary
@@ -19,12 +30,28 @@ class MemoryAgent:
         self.exploration_alpha = getattr(self.args, 'exploration_alpha', 1.0)
         self.use_history_prompt = getattr(self.args, 'use_history_prompt', True)
 
+        self.benchmark = getattr(self.args, 'benchmark', 'jericho')
+        self.is_alfworld = self.benchmark == 'alfworld'
+
+        # Для ALFWorld важно отправлять в env.step только команды из admissible_commands.
+        # Для Jericho тоже полезно, но поведение остается мягким: если valid_actions нет,
+        # действия не фильтруются.
+        self.repair_actions_with_valid_set = True
+
         # Cross-episode memory
         if self.enable_cross_mem:
             # Build output dir same structure as evaluation does: output/<game>/<agent_type>/<model_slug>/<timestamp>
             # For cross-episode we use base path output/<game>/<agent_type>/<model_slug>
-            game_dir = getattr(self.args, 'output_path', 'output')
-            game_dir = os.path.join(game_dir, getattr(self.args, 'game_name', 'game'))
+            base_output_dir = getattr(self.args, 'output_path', 'output')
+
+            if self.benchmark == 'jericho':
+                run_name = getattr(self.args, 'game_name', 'game')
+            else:
+                # Для ALFWorld не хотим писать память в output/library,
+                # если game_name остался default='library'.
+                run_name = self.benchmark
+
+            game_dir = os.path.join(base_output_dir, run_name)
             model_slug = getattr(self.args, 'llm_model', 'model').replace('/', '_').replace('\\', '_')
             agent_type = getattr(self.args, 'agent_type', 'our')
             self.cross_mem_dir = os.path.join(game_dir, agent_type, model_slug)
@@ -35,7 +62,9 @@ class MemoryAgent:
                 self.cross_mem_dir,
                 gamma=gamma,
                 llm_model=llm_model,
-                eval_llm_model=eval_llm_model
+                eval_llm_model=eval_llm_model,
+                benchmark=self.benchmark,
+                eval_traj_max_tokens=self.args.eval_traj_max_tokens
             )
 
             # Load the latest guiding prompt from saved history if available and if update is enabled
@@ -76,6 +105,321 @@ class MemoryAgent:
             return summary
         else:
             return ""
+
+
+    def _get_valid_actions(self, info=None):
+        """
+        Return exact valid/admissible actions from the environment.
+        For ALFWorld this is info["valid"] mapped from admissible_commands.
+        """
+        if not info or not getattr(self.args, 'use_valid_actions', True):
+            return []
+
+        valid_actions = info.get('valid', []) or []
+        cleaned = []
+        seen = set()
+
+        for action in valid_actions:
+            action = str(action).strip()
+            if not action or action in seen:
+                continue
+            seen.add(action)
+            cleaned.append(action)
+
+        return cleaned
+
+
+    def _normalize_action_text(self, action):
+        """Normalize only superficial whitespace, not action semantics."""
+        return " ".join(str(action or "").strip().split())
+
+
+    def _canonicalize_action_against_valid(self, action, valid_actions):
+        """
+        Map an LLM-produced action to an exact valid action if this is safe.
+
+        Conservative order:
+        1. exact match;
+        2. whitespace-normalized match;
+        3. case-insensitive match;
+        4. very high-confidence fuzzy match.
+
+        If no safe match exists, return normalized original action.
+        """
+        action = self._normalize_action_text(action)
+        if not action or not valid_actions:
+            return action
+
+        if action in valid_actions:
+            return action
+
+        normalized_to_valid = {
+            self._normalize_action_text(a): a
+            for a in valid_actions
+        }
+        if action in normalized_to_valid:
+            return normalized_to_valid[action]
+
+        lower_to_valid = {
+            self._normalize_action_text(a).lower(): a
+            for a in valid_actions
+        }
+        lower_action = action.lower()
+        if lower_action in lower_to_valid:
+            return lower_to_valid[lower_action]
+
+        # Extremely conservative fuzzy repair.
+        # This should catch punctuation/formatting issues but avoid mapping
+        # "cabinet 1" to "cabinet 2" too aggressively.
+        matches = difflib.get_close_matches(
+            action,
+            valid_actions,
+            n=2,
+            cutoff=0.985,
+        )
+        if len(matches) == 1:
+            return matches[0]
+
+        return action
+
+
+    def _fallback_action(self, info=None):
+        """
+        Safe fallback action. For ALFWorld/Jericho prefer a valid action.
+        """
+        valid_actions = self._get_valid_actions(info)
+
+        if valid_actions:
+            for preferred in ("look", "inventory"):
+                if preferred in valid_actions:
+                    return preferred
+            return valid_actions[0]
+
+        return "look"
+
+
+    def _format_valid_actions_for_prompt(self, valid_actions):
+        """
+        Format valid actions as numbered exact commands.
+        Avoid Python-list formatting for ALFWorld: numbered lines are easier
+        for the LLM to copy exactly.
+        """
+        if not valid_actions:
+            return "No valid actions were provided."
+
+        return "\n".join(
+            f"{idx}. {action}"
+            for idx, action in enumerate(valid_actions, start=1)
+        )
+
+
+    def _format_recent_history(self, max_steps=20):
+        if not self.game_history:
+            return "No previous steps in this episode."
+
+        recent_game_history = self.game_history[-max_steps:]
+        start_index = max(0, len(self.game_history) - max_steps)
+        lines = []
+
+        for idx, entry in enumerate(recent_game_history):
+            actual_step = start_index + idx
+            lines.append(f"Step {actual_step}:")
+            lines.append(f"State: {entry.get('state', '')}")
+            lines.append(f"Action: {entry.get('action', '')}")
+
+            if entry.get('reward') is not None:
+                lines.append(f"Reward: {entry.get('reward', 0)}")
+
+            if entry.get('score') is not None:
+                lines.append(f"Score: {entry.get('score', 0)}")
+
+            lines.append("")
+
+        return "\n".join(lines).strip()
+
+
+    def _get_task_desc(self, info=None, state=""):
+        if info and info.get("task_desc"):
+            return str(info["task_desc"]).strip()
+
+        # Fallback for task-conditioned state:
+        # Task: ...
+        # Observation: ...
+        for line in str(state or "").splitlines():
+            if line.lower().startswith("task:"):
+                return line.split(":", 1)[1].strip()
+
+        return ""
+
+
+    def _repair_options_against_valid_actions(self, all_options, info=None):
+        """
+        Canonicalize generated option actions against current valid_actions.
+
+        Returns:
+            repaired_options: dict[int, str]
+            invalid_option_nums: set[int]
+                Option numbers that were invalid/duplicated and had to be replaced.
+                We later downweight them to avoid giving high confidence to a fallback.
+        """
+        valid_actions = self._get_valid_actions(info)
+        repaired = {}
+        invalid_option_nums = set()
+
+        # Without valid actions we can only normalize whitespace.
+        if not valid_actions:
+            for option_num, action in all_options.items():
+                repaired[option_num] = self._normalize_action_text(action)
+            return repaired, invalid_option_nums
+
+        used = set()
+
+        def next_unused_fallback():
+            for candidate in valid_actions:
+                if candidate not in used:
+                    return candidate
+            return valid_actions[0]
+
+        for option_num, action in all_options.items():
+            fixed = self._canonicalize_action_against_valid(action, valid_actions)
+
+            if fixed not in valid_actions or fixed in used:
+                fixed = next_unused_fallback()
+                invalid_option_nums.add(option_num)
+
+            repaired[option_num] = fixed
+            used.add(fixed)
+
+        return repaired, invalid_option_nums
+
+
+    def _filter_options_with_valid_actions(self, options_with_logits, info=None):
+        """
+        Ensure all candidate actions are valid in the current state.
+        This is especially important for ALFWorld, because actions from memory
+        may reference objects absent in the current room/state.
+        """
+        if not options_with_logits:
+            return {}
+
+        valid_actions = self._get_valid_actions(info)
+        if not valid_actions:
+            return options_with_logits
+
+        filtered = {}
+        seen_actions = set()
+
+        for option_num, option_data in options_with_logits.items():
+            if not isinstance(option_data, dict):
+                continue
+
+            action = option_data.get('action', '')
+            action = self._canonicalize_action_against_valid(action, valid_actions)
+
+            if action not in valid_actions:
+                continue
+
+            if action in seen_actions:
+                continue
+
+            new_option_data = option_data.copy()
+            new_option_data['action'] = action
+            filtered[option_num] = new_option_data
+            seen_actions.add(action)
+
+        return filtered
+
+
+    def _get_alfworld_prompts(self, state_node, info=None):
+        """
+        ALFWorld-specific prompt construction.
+
+        Main differences from Jericho branch:
+        - no LLM-based generate_history_summary call;
+        - explicit household-task wording;
+        - exact numbered admissible commands;
+        - task goal is repeated explicitly.
+        """
+        valid_actions = self._get_valid_actions(info)
+        current_inventory = info.get('inv', None) if info else None
+        task_desc = self._get_task_desc(info, state_node.state)
+
+        summary = f"Task goal: {task_desc}" if task_desc else "Task goal is included in the current state."
+        memory_text = "Deterministic episode history is used for ALFWorld; no extra LLM history summary is generated."
+
+        if current_inventory:
+            memory_text += f"\n\n[INVENTORY]\n{current_inventory}"
+
+        recent_history = self._format_recent_history(max_steps=20)
+        valid_actions_text = self._format_valid_actions_for_prompt(valid_actions)
+
+        sys_prompt = (
+            "You are an expert agent solving interactive household tasks in a "
+            "text-only ALFWorld environment. Your goal is to complete the given "
+            "task efficiently.\n\n"
+            "**CRITICAL CONSTRAINT**: When REFERENCE ACTIONS are provided, you "
+            "MUST ONLY choose actions from that list. Any action not in the "
+            "REFERENCE ACTIONS list is INVALID and will fail. Do NOT create custom "
+            "actions. Copy action commands exactly."
+        )
+
+        if self.guiding_prompt:
+            sys_prompt += f"\n\nFollow this guide: {self.guiding_prompt}"
+
+        confidence_mode = getattr(self.args, 'confidence_mode', 'logit')
+
+        option_fields = []
+        for i in range(1, self.args.top_actions + 1):
+            option_fields.append(f'    "reasoning{i}": "Why this action helps complete the task",')
+            option_fields.append(f'    "option{i}": "exact action command from REFERENCE ACTIONS",')
+            if confidence_mode == 'verbalized':
+                option_fields.append(f'    "confidence{i}": 80,')
+
+        option_format = "\n".join(option_fields)
+
+        confidence_instruction = ""
+        if confidence_mode == 'verbalized':
+            confidence_instruction = (
+                f"\n4. For EACH action, provide your confidence as an integer from 0 to 100.\n"
+                f"   The sum of all confidence values MUST equal 100."
+            )
+
+        user_prompt = f"""
+    GAME HISTORY:
+    {summary}
+    {memory_text}
+
+    RECENT STEPS:
+    {recent_history}
+
+    CURRENT STATE:
+    {state_node.state}
+
+    TASK:
+    1. Analyze what has already been achieved and what remains to do.
+    2. Check the REFERENCE ACTIONS list below.
+    3. Propose {self.args.top_actions} different actions copied exactly from REFERENCE ACTIONS.{confidence_instruction}
+
+    RESPONSE FORMAT (JSON):
+    {{
+        "progress_analysis": "What has been achieved and what is still missing",
+        "next_objective": "Your next short-term objective",
+    {option_format}
+        "best_action": 1
+    }}
+
+    IMPORTANT:
+    - ALL option actions MUST be copied EXACTLY from REFERENCE ACTIONS.
+    - Do NOT create custom actions.
+    - Do NOT modify, combine, or paraphrase actions.
+    - Prefer actions that directly progress toward the task goal.
+    - Avoid repeating actions that failed or caused no progress.
+
+    REFERENCE ACTIONS:
+    {valid_actions_text}
+    """
+        return sys_prompt, user_prompt, memory_text
+
     
     def start_episode(self):
         """
@@ -97,8 +441,10 @@ class MemoryAgent:
                     # Store complete episode in cross-episode memory
         if self.game_history:
             # Determine if episode was successful (score > 0 or won)
-            success = self._detect_victory_from_observation(state)
-            self.cross_mem.add_episode(
+            success = self._is_successful_episode(state=state, score=score)
+
+            if self.enable_cross_mem and self.cross_mem:
+                self.cross_mem.add_episode(
                     game_history=self.game_history,
                     state=state,
                     final_score=score,
@@ -224,197 +570,223 @@ class MemoryAgent:
 
         return exploration_prob
 
+
     def update_scores(self, state_node, options_with_logits, k, r, memory_text, info=None):
+        if not self.enable_cross_mem or not self.cross_mem:
+            return {}
+
+        options_with_logits = self._filter_options_with_valid_actions(
+            options_with_logits,
+            info=info,
+        )
+
+        if not options_with_logits:
+            return {}
+
         nearest_trajectories = self.cross_mem.retrieve_similar(
-                game_history=self.game_history,
-                current_state=state_node.state,
-                current_summary=memory_text,
-                k=k,
-                r=r,
-                info=info
-            )
-            
+            game_history=self.game_history,
+            current_state=state_node.state,
+            current_summary=memory_text,
+            k=k,
+            r=r,
+            info=info
+        )
+
         if not nearest_trajectories:
             return {}
-            
-        # Add actions from nearest_trajectories to options_with_logits
-        if not options_with_logits:
-            options_with_logits = {}
 
-        # Get existing actions
+        valid_actions = self._get_valid_actions(info)
+
+        # Aggregate action rewards from nearest_trajectories.
+        # For ALFWorld/Jericho with valid_actions, keep only currently valid actions.
+        action_rewards = {}
+
+        for sim, discounted_return, result_dict in nearest_trajectories:
+            if not isinstance(result_dict, dict):
+                continue
+
+            action = result_dict.get('action', '')
+            action = self._canonicalize_action_against_valid(action, valid_actions)
+
+            if not action:
+                continue
+
+            if valid_actions and action not in valid_actions:
+                continue
+
+            discounted_reward = result_dict.get('discounted_reward', discounted_return)
+
+            try:
+                discounted_reward = float(discounted_reward)
+            except (TypeError, ValueError):
+                discounted_reward = 0.0
+
+            if action not in action_rewards:
+                action_rewards[action] = []
+            action_rewards[action].append(discounted_reward)
+
+        if not action_rewards:
+            return {}
+
+        # Add good actions retrieved from memory to options_with_logits,
+        # but only if they are valid in the current state.
         existing_actions = set()
         for option_data in options_with_logits.values():
             if isinstance(option_data, dict) and 'action' in option_data:
                 existing_actions.add(option_data['action'])
 
-        # Aggregate action rewards from nearest_trajectories
-        action_rewards = {}
-        for sim, discounted_return, result_dict in nearest_trajectories:
-            action = result_dict.get('action', '').strip()
-            discounted_reward = result_dict.get('discounted_reward', 0)
-            if action not in action_rewards:
-                action_rewards[action] = []
-            action_rewards[action].append(discounted_reward)
-        
-        for action in action_rewards:
-            found = False
-            for option_data in options_with_logits.values():
-                if isinstance(option_data, dict) and option_data.get('action', '') == action:
-                    found = True
-                    break
-            if not found:
-                rewards = action_rewards[action]
-                if len(rewards) >= 1 and sum(rewards) / len(rewards) > 0:
-                    if options_with_logits:
-                        new_option_num = max(options_with_logits.keys()) + 1
-                    else:
-                        new_option_num = 1
-                    options_with_logits[new_option_num] = {
-                        'action': action,
-                        'normalized_prob': 0
-                    }
-        # Calculate average discounted reward for each action
+        for action, rewards in action_rewards.items():
+            if action in existing_actions:
+                continue
+
+            avg_reward = sum(rewards) / len(rewards) if rewards else 0.0
+            if avg_reward <= 0:
+                continue
+
+            new_option_num = max(options_with_logits.keys()) + 1 if options_with_logits else 1
+            options_with_logits[new_option_num] = {
+                'action': action,
+                'normalized_prob': 0.0,
+                'token': '',
+                'source': 'retrieved_memory'
+            }
+            existing_actions.add(action)
+
+        # Calculate average discounted reward for each action.
         action_avg_rewards = {}
         for action, rewards in action_rewards.items():
-            if rewards:  # Ensure not empty
-                action_avg_rewards[action] = sum(rewards) / len(rewards)
-            else:
-                action_avg_rewards[action] = 0
-        
-        # Calculate overall average discounted reward (baseline)
-        count = 0
-        if action_rewards:
-            all_rewards = []
-            for rewards_list in action_rewards.values():
-                all_rewards.extend(rewards_list)
-            count = len(all_rewards)
-            overall_avg_reward = sum(all_rewards) / len(all_rewards) if all_rewards else 0
-        else:
-            overall_avg_reward = 0
-        
-        # Calculate adaptive exploration probability based on trajectory count and quality
-        exploration_prob = self.calculate_exploration_probability(nearest_trajectories, action_rewards)
+            action_avg_rewards[action] = sum(rewards) / len(rewards) if rewards else 0.0
+
+        # Calculate overall average discounted reward baseline.
+        all_rewards = []
+        for rewards_list in action_rewards.values():
+            all_rewards.extend(rewards_list)
+
+        count = len(all_rewards)
+        overall_avg_reward = sum(all_rewards) / len(all_rewards) if all_rewards else 0.0
+
+        # Calculate adaptive exploration probability based on trajectory count and quality.
+        exploration_prob = self.calculate_exploration_probability(
+            nearest_trajectories,
+            action_rewards,
+        )
 
         alpha = self.exploration_alpha
         new_actions_added = False
+
         for option_num, option_data in options_with_logits.items():
-            action = option_data['action']
+            if not isinstance(option_data, dict):
+                continue
+
+            action = option_data.get('action', '')
             if action not in action_avg_rewards:
                 rad = random.random()
                 print(f"action: {action} rad:{rad}")
+
                 if rad < exploration_prob:
-                    # UCB-style exploration bonus: decreases as sample count increases
                     if count > 0:
                         action_avg_rewards[action] = overall_avg_reward + alpha / count
                     else:
                         action_avg_rewards[action] = overall_avg_reward + alpha
                 else:
-                    action_avg_rewards[action] = 0
+                    action_avg_rewards[action] = 0.0
+
                 new_actions_added = True
 
-        # If new actions were added, recalculate overall_avg_reward
+        # If new actions were added, recalculate baseline over action-level estimates.
         if new_actions_added:
             all_avg_rewards = list(action_avg_rewards.values())
-            overall_avg_reward = sum(all_avg_rewards) / len(all_avg_rewards) if all_avg_rewards else 0
+            overall_avg_reward = sum(all_avg_rewards) / len(all_avg_rewards) if all_avg_rewards else 0.0
 
-        # Calculate advantage value for each action
+        # Calculate advantage value for each action.
         action_advantages = {}
         for action, avg_reward in action_avg_rewards.items():
             action_advantages[action] = avg_reward - overall_avg_reward
-        
-        # Normalize advantage values
+
+        # Normalize advantages.
         if action_advantages:
-            import numpy as np
             adv_values = list(action_advantages.values())
-            
             positive_advs = [adv for adv in adv_values if adv > 0]
 
             if positive_advs:
                 max_positive = max(positive_advs)
-                normalized_advantages = {action: adv / max_positive for action, adv in action_advantages.items()}
+                normalized_advantages = {
+                    action: adv / max_positive
+                    for action, adv in action_advantages.items()
+                }
             else:
                 max_negative_abs = abs(min(adv_values))
                 if max_negative_abs > 0:
-                    normalized_advantages = {action: adv / max_negative_abs for action, adv in action_advantages.items()}
+                    normalized_advantages = {
+                        action: adv / max_negative_abs
+                        for action, adv in action_advantages.items()
+                    }
                 else:
-                    normalized_advantages = {action: 0 for action in action_advantages.keys()}
+                    normalized_advantages = {
+                        action: 0.0
+                        for action in action_advantages.keys()
+                    }
         else:
             normalized_advantages = {}
-        
+
+        if not normalized_advantages:
+            return {}
+
         print(action_rewards)
-        # Correct logit values in options_with_logits
+        print(f"\n=== Action Advantage Analysis & Logit Correction ===")
+        print(f"Overall action average reward baseline: {overall_avg_reward:.4f}")
+
         updated_options = {}
-        if options_with_logits and normalized_advantages:
-            print(f"\n=== Action Advantage Analysis & Logit Correction ===")
-            print(f"Overall action average reward baseline: {overall_avg_reward:.4f}")
-            
-            for option_num, option_data in options_with_logits.items():
-                if isinstance(option_data, dict) and 'action' in option_data:
-                    action = option_data['action']
-                    
-                    # Get normalized advantage value
-                    normalized_advantage = normalized_advantages.get(action, 0)
-                    raw_advantage = action_advantages.get(action, 0)
-                    avg_reward = action_avg_rewards.get(action, 0)
 
-                    # Calculate episode-based weight for normalized advantage
-                    # Weight increases from 1.0 (episode 1) to 1.5 (episode 50)
-                    # Formula: weight = 1.0 + (current_episode / 50) * 0.5
-                    # Clamped to max of 1.5 for episodes beyond 50
+        for option_num, option_data in options_with_logits.items():
+            if not isinstance(option_data, dict) or 'action' not in option_data:
+                continue
 
-                    if self.enable_cross_mem and self.cross_mem:
-                        current_episode = self.cross_mem.current_episode_number
-                        episode_weight = min(1.0 + (current_episode / 50.0) * 0.5, 1.5)
-                    else:
-                        episode_weight = 1.0
-                    # episode_weight = 1.5
+            action = option_data['action']
 
-                    # Apply episode weight to normalized advantage
-                    weighted_normalized_advantage = normalized_advantage * episode_weight
+            normalized_advantage = normalized_advantages.get(action, 0.0)
+            raw_advantage = action_advantages.get(action, 0.0)
+            avg_reward = action_avg_rewards.get(action, 0.0)
 
-                    # Correct logit (add weighted normalized advantage value)
-                    normalized_prob = option_data.get('normalized_prob', 0)
-                    corrected_logprob = normalized_prob + weighted_normalized_advantage
-                    
-                    # Create corrected option data
-                    updated_options[option_num] = {
-                        'action': action,
-                        'normalized_advantage': normalized_advantage,
-                        'corrected_logprob': corrected_logprob,
-                        'avg_reward': avg_reward,
-                        'raw_advantage': raw_advantage,
-                        'token': option_data.get('token', ''),
-                        'normalized_prob': option_data.get('normalized_prob', 0)
-                    }
-                    
-                    print(f"  Action: {action}")
-                    print(f"    Average reward: {avg_reward:.4f} | Raw advantage: {raw_advantage:.4f}")
-                    print(f"    Normalized advantage: {normalized_advantage:.4f}")
-                    print(f"    Original logprob: {normalized_prob:.4f} -> Corrected: {corrected_logprob:.4f}")
-                else:
-                    # If no matching advantage value, keep original value
-                    updated_options[option_num] = option_data.copy()
-                    updated_options[option_num]['corrected_logprob'] = option_data.get('logprob', 0)
-                    updated_options[option_num]['normalized_advantage'] = 0
-            print("="*50)
-            return updated_options
-        else:
-            # If no advantage value data, return original options_with_logits
-            if options_with_logits:
-                updated_options = {}
-                for option_num, option_data in options_with_logits.items():
-                    updated_options[option_num] = option_data.copy()
-                    updated_options[option_num]['corrected_logprob'] = option_data.get('logprob', 0)
-                    updated_options[option_num]['normalized_advantage'] = 0
-                return updated_options
+            if self.enable_cross_mem and self.cross_mem:
+                current_episode = self.cross_mem.current_episode_number
+                episode_weight = min(1.0 + (current_episode / 50.0) * 0.5, 1.5)
             else:
-                return {}
+                episode_weight = 1.0
+
+            weighted_normalized_advantage = normalized_advantage * episode_weight
+
+            normalized_prob = option_data.get('normalized_prob', 0.0)
+            corrected_logprob = normalized_prob + weighted_normalized_advantage
+
+            updated_options[option_num] = {
+                'action': action,
+                'normalized_advantage': normalized_advantage,
+                'corrected_logprob': corrected_logprob,
+                'avg_reward': avg_reward,
+                'raw_advantage': raw_advantage,
+                'token': option_data.get('token', ''),
+                'normalized_prob': normalized_prob,
+                'source': option_data.get('source', 'llm')
+            }
+
+            print(f"  Action: {action}")
+            print(f"    Average reward: {avg_reward:.4f} | Raw advantage: {raw_advantage:.4f}")
+            print(f"    Normalized advantage: {normalized_advantage:.4f}")
+            print(f"    Original logprob/prob: {normalized_prob:.4f} -> Corrected: {corrected_logprob:.4f}")
+
+        print("=" * 50)
+
+        return updated_options
 
 
     def get_prompts(self, state_node, info=None):
         # Extract valid_actions and current_inventory from info
         valid_actions = info.get('valid', []) if (info and self.args.use_valid_actions) else None
         current_inventory = info.get('inv', None) if info else None
+
+        if self.is_alfworld:
+            return self._get_alfworld_prompts(state_node, info=info)
 
         # memory_text = self._format_memory_for_prompt(state_node)
         if self.game_history:
@@ -559,6 +931,12 @@ KEY RULES:
         # Check confidence mode
         confidence_mode = getattr(self.args, 'confidence_mode', 'logit')
 
+        valid_actions = self._get_valid_actions(info)
+        full_response = ""
+        options_with_logits = {}
+        option_confidences = {}
+        action_text = self._fallback_action(info)
+
         # Dynamically create JSON Schema to force final choice to be valid option numbers only
         properties = {}
         required_fields = []
@@ -627,13 +1005,17 @@ KEY RULES:
             }
         }
         
+        top_logprobs = 0
+        if confidence_mode == 'logit':
+            top_logprobs = self.args.top_actions
+
         res_obj = chat_completion_with_retries(
             model=self.args.llm_model,
             sys_prompt=sys_prompt,
             prompt=user_prompt,
-            max_tokens=3000,
+            max_tokens=getattr(self.args, "action_max_tokens", 512),
             temperature=self.args.llm_temperature,
-            top_logprobs=self.args.top_actions,
+            top_logprobs=top_logprobs,
             response_format=response_format
         )
 
@@ -657,8 +1039,10 @@ KEY RULES:
                 print(f"JSON parsing error: {e}")
                 print(f"Raw response: {full_response}")
                 print(f"Cleaned response: {cleaned_response}")
-                # Return default behavior
-                return "look", full_response
+
+                action_text = self._fallback_action(info)
+                self._add_to_game_history(state_node.state, action_text, full_response)
+                return action_text.strip(), full_response
 
             # Extract and print progress analysis
             progress_analysis = json_response.get("progress_analysis", "No analysis provided")
@@ -690,6 +1074,11 @@ KEY RULES:
                     confidence = json_response.get(confidence_key, 50)  # Default to 50 if not provided
                     all_confidences[i] = confidence
 
+            all_options, invalid_option_nums = self._repair_options_against_valid_actions(
+                all_options,
+                info=info,
+            )
+
             # Extract logprobs information for all tokens OR use verbalized confidence
             options_with_logits = {}
             option_confidences = {}  # Store confidence as 0-1 value for each option
@@ -698,7 +1087,12 @@ KEY RULES:
                 # Use verbalized confidence values
                 for i in all_options.keys():
                     confidence = all_confidences.get(i, 50)
-                    # Normalize confidence from 0-100 to a probability-like value
+
+                    # If the option was invalid and had to be replaced by fallback,
+                    # do not let the LLM's original confidence dominate.
+                    if i in invalid_option_nums:
+                        confidence = min(confidence, 1)
+
                     normalized_prob = confidence / 100.0
                     options_with_logits[i] = {
                         'action': all_options[i],
@@ -717,6 +1111,10 @@ KEY RULES:
                             option_num = int(candidate.token)
                             if option_num in all_options:
                                 normalized_prob = math.exp(candidate.logprob)
+
+                                if option_num in invalid_option_nums:
+                                    normalized_prob = 0.0
+
                                 options_with_logits[option_num] = {
                                     'action': all_options[option_num],
                                     'token': option_num,
@@ -745,8 +1143,12 @@ KEY RULES:
             #     else:
             #         print(f"  Confidence: N/A")
 
-            best_choice = json_response.get("best_action", 1)
-            action_text = all_options.get(best_choice, "look")
+            try:
+                best_choice = int(json_response.get("best_action", 1))
+            except (TypeError, ValueError):
+                best_choice = 1
+
+            action_text = all_options.get(best_choice, self._fallback_action(info))
             best_confidence = option_confidences.get(best_choice, None)
             # print(f"\nBest Action Selected: Option {best_choice} - {action_text}")
             # if best_confidence is not None:
@@ -756,12 +1158,35 @@ KEY RULES:
         else:
             full_response = ""
             action_text = "look" # Default action
-        updated_options_with_logits = self.update_scores(state_node, options_with_logits, k=self.args.retrieval_top_k, r=self.args.retrieval_threshold, memory_text=memory_text, info=info)
-        if updated_options_with_logits.items():
-            best_corrected_option = max(updated_options_with_logits.items(), key=lambda x: x[1].get('corrected_logprob', float('-inf')))
+        updated_options_with_logits = self.update_scores(
+            state_node,
+            options_with_logits,
+            k=self.args.retrieval_top_k,
+            r=self.args.retrieval_threshold,
+            memory_text=memory_text,
+            info=info
+        )
+
+        if updated_options_with_logits:
+            best_corrected_option = max(
+                updated_options_with_logits.items(),
+                key=lambda x: x[1].get('corrected_logprob', float('-inf'))
+            )
             best_option_num, best_option_data = best_corrected_option
             action_text = best_option_data['action']
-        # self.add_to_memory(state_node.state, full_response)
+
+        # Final safety check before env.step(action).
+        if valid_actions:
+            action_text = self._canonicalize_action_against_valid(action_text, valid_actions)
+
+            if action_text not in valid_actions:
+                fallback = self._fallback_action(info)
+                print(
+                    f"[WARNING] Selected action is invalid after correction: {action_text!r}. "
+                    f"Using fallback valid action: {fallback!r}"
+                )
+                action_text = fallback
+
         self._add_to_game_history(state_node.state, action_text, full_response)
 
         return action_text.strip(), full_response
@@ -833,7 +1258,21 @@ KEY RULES:
                 # Store step data for end-of-episode batch storage
                 # (removed individual step storage)
 
-    
+
+    def _is_successful_episode(self, state, score) -> bool:
+        """
+        ALFWorld обычно дает terminal/cumulative score > 0 при успехе.
+        Jericho может иметь текстовые victory markers. Используем оба сигнала.
+        """
+        try:
+            if score is not None and float(score) > 0:
+                return True
+        except (TypeError, ValueError):
+            pass
+
+        return self._detect_victory_from_observation(state)
+
+
     def _detect_victory_from_observation(self, final_observation_text: str) -> bool:
         if not final_observation_text or not isinstance(final_observation_text, str):
             return False

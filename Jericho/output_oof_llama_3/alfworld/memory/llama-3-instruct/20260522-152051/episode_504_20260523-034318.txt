@@ -1,0 +1,1089 @@
+Benchmark: alfworld, Game: library, Model: llama-3-instruct, Episode: 504, Task index: 100, Attempt index: 4, Seed for episode: 0
+Task: put a hot cup in cabinet.
+Game file: /home/m.iskornev/.cache/alfworld/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083346_800823/game.tw-pddl
+ALFWorld task_index=100, attempt_index=4, repeat=5
+Guiding prompt: Explore the environment and try to maximize your score.
+==========
+[STEP] 0
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The task goal is to put a hot cup in cabinet. There is no hot cup in the environment and no cabinet has been identified as the target cabinet.",
+    "next_objective": "Identify the target cabinet and move towards it",
+    "reasoning1": "Since we have multiple cabinets in the environment, the next step is to move towards one of them. We can choose a cabinet at random or choose one based on proximity.",
+    "option1": "go to cabinet 6",
+    "confidence1": 30,
+    "reasoning2": "Moving towards cabinet 6 is a good starting point as it is one of the options and we can evaluate its proximity to the hot cup and other cabinets later.",
+    "option2": "go to cabinet 1",
+    "confidence2": 40,
+    "reasoning3": "Moving towards cabinet 1 is another good option as it is a cabinet, but it might be located far away from the hot cup and other cabinets.",
+    "option3": "go to cabinet 3",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] go to shelf 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 1
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 2. On the shelf 1, you see a saltshaker 3, a statue 2, and a statue 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine shelf 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take saltshaker 3 from shelf 1', 'take statue 1 from shelf 1', 'take statue 2 from shelf 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The agent has already moved to shelf 1. The task goal is to put a hot cup in a cabinet. The current location is shelf 1, which does not have a hot cup or a cabinet.",
+    "next_objective": "Move to a cabinet to put the hot cup in it",
+    "reasoning1": "Moving to a cabinet is necessary to complete the task goal.",
+    "option1": "go to cabinet 1",
+    "confidence1": 40,
+    "reasoning2": "This action directly progresses toward the task goal by moving to a cabinet.",
+    "option2": "go to cabinet 2",
+    "confidence2": 30,
+    "reasoning3": "This action directly progresses toward the task goal by moving to a cabinet.",
+    "option3": "go to cabinet 3",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 2
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The current goal is to put a hot cup in a cabinet. The most recent action was going to cabinet 2, but it failed because the cabinet is closed. No hot cup has been mentioned yet.",
+    "next_objective": "Find a hot cup and open a cabinet to put it in.",
+    "reasoning1": "Examine cabinet 2 to see if there's a hot cup inside or if we can open it to put one in.",
+    "option1": "examine cabinet 2",
+    "confidence1": 40,
+    "reasoning2": "Go to cabinet 1 to see if we can find a hot cup or a cabinet to put one in.",
+    "option2": "go to cabinet 1",
+    "confidence2": 30,
+    "reasoning3": "Go to cabinet 6 to explore other options and find a hot cup or a cabinet to put one in.",
+    "option3": "go to cabinet 6",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 3
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have explored the room and moved to various locations, but we still need to interact with the cabinets to complete the task. Specifically, we need to examine or open a cabinet to place the hot cup.",
+  "next_objective": "Open the cabinet to place the hot cup",
+  "reasoning1": "This action will allow us to interact with the cabinet and potentially place the hot cup inside.",
+  "option1": "open cabinet 6",
+  "confidence1": 40,
+  "reasoning2": "Examine the cabinet to see if it's the right one or to find a way to open it.",
+  "option2": "examine cabinet 6",
+  "confidence2": 30,
+  "reasoning3": "We have already moved to the cabinet, so going there again might be useful if we need to interact with it in a different way.",
+  "option3": "go to cabinet 6",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 4
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 13. On the cabinet 1, you see a saltshaker 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take saltshaker 1 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have visited several cabinets but none of them have the hot cup. We have the saltshaker 1 on the cabinet 1.",
+    "next_objective": "Find the hot cup and put it in a cabinet.",
+    "reasoning1": "We can try to go to the coffeemachine 1 to see if we can find the hot cup.",
+    "option1": "go to coffeemachine 1",
+    "confidence1": 30,
+    "reasoning2": "We can try to examine the cabinet 1 to see if we can find the hot cup.",
+    "option2": "examine cabinet 1",
+    "confidence2": 40,
+    "reasoning3": "We can try to go to the cabinet 2 to see if we can find the hot cup.",
+    "option3": "go to cabinet 2",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] examine cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 5
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: On the cabinet 1, you see a saltshaker 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take saltshaker 1 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have arrived at the cabinet 1, but you haven't opened it or found the hot cup yet. Your task is to put a hot cup in a cabinet.",
+  "next_objective": "Open the cabinet 1 to see if there's a hot cup inside.",
+  "reasoning1": "Examine the cabinet 1 to see if the hot cup is inside or if you need to go to a different cabinet.",
+  "option1": "examine cabinet 1",
+  "confidence1": 70,
+  "reasoning2": "Go to cabinet 2 to see if you can find a hot cup or if it's closed.",
+  "option2": "go to cabinet 2",
+  "confidence2": 15,
+  "reasoning3": "Go to cabinet 6 to see if you can find a hot cup or if it's closed.",
+  "option3": "go to cabinet 6",
+  "confidence3": 15,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 6
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The goal is to put a hot cup in a cabinet, and the current location is at the cabinet 6 which is closed. The task remains incomplete as there is no hot cup available and the cabinet is closed. No hot cup has been obtained and the cabinet has not been opened.",
+  "next_objective": "Open cabinet 6 to access the contents and potentially find a hot cup to be put inside",
+  "reasoning1": "Opening the cabinet will allow access to its contents, which might include a hot cup or other objects that can help achieve the task",
+  "option1": "open cabinet 6",
+  "confidence1": 90,
+  "reasoning2": "Moving to cabinet 1 or cabinet 2 might allow finding a hot cup, but it's not the most direct action to take at this point",
+  "option2": "go to cabinet 2",
+  "confidence2": 5,
+  "reasoning3": "Opening cabinet 6 is a more direct action to progress towards the task goal compared to moving to other cabinets",
+  "option3": "examine cabinet 6",
+  "confidence3": 5,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 7
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have visited multiple cabinets, but none of them are open. We need to open a cabinet to put the hot cup in.",
+  "next_objective": "Open a cabinet to put the hot cup in",
+  "reasoning1": "Examine the cabinet 2 to see if we can find a way to open it.",
+  "option1": "examine cabinet 2",
+  "confidence1": 70,
+  "reasoning2": "Go to cabinet 1 and try to open it, as we have already seen a saltshaker on it.",
+  "option2": "go to cabinet 1",
+  "confidence2": 20,
+  "reasoning3": "Go to cabinet 6 and try to open it, as it is one of the cabinets we have visited before.",
+  "option3": "go to cabinet 6",
+  "confidence3": 10,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 8
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have been exploring different cabinets, but you still need to find a hot cup to put in a cabinet and actually put it there.",
+    "next_objective": "Find a hot cup and put it in a cabinet.",
+    "reasoning1": "Examine cabinet 6 to see if you can find a hot cup or any other objects that might help you complete the task.",
+    "option1": "examine cabinet 6",
+    "confidence1": 40,
+    "reasoning2": "Going to cabinet 2 might be a good option as it is already closed, which might mean there is something inside that you can use.",
+    "option2": "go to cabinet 2",
+    "confidence2": 30,
+    "reasoning3": "Going to cabinet 1 might also be a good option as you have already examined it and might have missed something the first time.",
+    "option3": "go to cabinet 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 9
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have been going to various cabinets, but none of them have a hot cup. We need to find a hot cup and put it in one of the cabinets.",
+  "next_objective": "Find a hot cup and put it in cabinet 2 or another available cabinet.",
+  "reasoning1": "Going to cabinet 2 will bring us closer to putting the hot cup in it.",
+  "option1": "go to cabinet 2",
+  "confidence1": 30,
+  "reasoning2": "Examining cabinet 2 might reveal the presence of a hot cup or other useful information.",
+  "option2": "examine cabinet 2",
+  "confidence2": 40,
+  "reasoning3": "Going to cabinet 1 might reveal the presence of a hot cup or other useful information.",
+  "option3": "go to cabinet 1",
+  "confidence3": 30,
+  "best_action": 2
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 10
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The current task is to put a hot cup in cabinet. We have arrived at the cabinet 3, but the cup on it is not hot. There are other cabinets available, but we don't know what is inside them.",
+    "next_objective": "Find a hot cup to put in a cabinet.",
+    "reasoning1": "We can try to examine cabinet 3 to see if there's a hot cup inside.",
+    "option1": "examine cabinet 3",
+    "confidence1": 30,
+    "reasoning2": "We can go to another cabinet to find a hot cup, such as cabinet 1 or cabinet 2.",
+    "option2": "go to cabinet 2",
+    "confidence2": 40,
+    "reasoning3": "We can also go to cabinet 6, which we have visited before, but we didn't examine it.",
+    "option3": "go to cabinet 6",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 11
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have explored the environment, but haven't found the hot cup or achieved the task goal. We are currently in front of a closed cabinet 2.",
+    "next_objective": "Find a hot cup and put it in a cabinet.",
+    "reasoning1": "Examine cabinet 2 to see if the hot cup is inside.",
+    "option1": "examine cabinet 2",
+    "confidence1": 60,
+    "reasoning2": "Go to cabinet 3, where we saw a cup 1, which could be the hot cup.",
+    "option2": "go to cabinet 3",
+    "confidence2": 20,
+    "reasoning3": "Go to cabinet 1 to see if we missed anything.",
+    "option3": "go to cabinet 1",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 12
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have arrived at the cabinet 3, which has a hot cup. However, the goal is to put the hot cup in a cabinet. So, the next step would be to find a cabinet where you can put the hot cup.",
+    "next_objective": "Find a suitable cabinet to put the hot cup",
+    "reasoning1": "Since the goal is to put the hot cup in a cabinet, we need to find a cabinet where we can do that.",
+    "option1": "go to cabinet 1",
+    "confidence1": 40,
+    "reasoning2": "Going to cabinet 1 might put us closer to the goal, and it's a valid action according to the REFERENCE ACTIONS list.",
+    "option2": "go to cabinet 2",
+    "confidence2": 30,
+    "reasoning3": "Going to cabinet 2 is also a valid action, but we've already been there and it was closed, so it's less likely to be successful.",
+    "option3": "go to cabinet 6",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 13
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have been trying to go to different cabinets but haven't opened or examined any of them yet. We need to find the hot cup and put it in a cabinet.",
+  "next_objective": "Examine a cabinet or go to a cabinet where the hot cup is located.",
+  "reasoning1": "Examine cabinet 2 to see if the hot cup is inside or not.",
+  "option1": "examine cabinet 2",
+  "confidence1": 80,
+  "reasoning2": "Go to cabinet 3 because we already know it contains a hot cup, and we can then put it in a cabinet.",
+  "option2": "go to cabinet 3",
+  "confidence2": 15,
+  "reasoning3": "Go to cabinet 1 because it's the next closest cabinet and we can examine it or go to another cabinet from there.",
+  "option3": "go to cabinet 1",
+  "confidence3": 5,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 14
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have arrived at cabinet 3, where we see a cup 1 and a vase 2. However, the task goal is to put a hot cup in a cabinet, and we don't know if the cup 1 is hot or not. We also need to find a suitable cabinet to put the cup in.",
+  "next_objective": "Find a suitable cabinet to put the hot cup in and examine it to see if it's open or closed.",
+  "reasoning1": "Examine cabinet 3 to see if it's open or closed and if we can put the hot cup in it.",
+  "option1": "examine cabinet 3",
+  "confidence1": 40,
+  "reasoning2": "Go to cabinet 2, which is a different cabinet from cabinet 3, to see if it's open or closed and if we can put the hot cup in it.",
+  "option2": "go to cabinet 2",
+  "confidence2": 30,
+  "reasoning3": "Go to cabinet 1, which is another cabinet that we haven't examined yet, to see if it's open or closed and if we can put the hot cup in it.",
+  "option3": "go to cabinet 1",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 15
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have arrived at a cabinet with a hot cup (cup 1) and a vase (vase 2). However, the task is to put a hot cup in a cabinet, and the current cabinet is not specified as the target cabinet.",
+  "next_objective": "Get to a cabinet that is empty or has space to hold the hot cup.",
+  "reasoning1": "The current cabinet is not empty, but we have a hot cup here. If we can get to an empty cabinet, we can put the hot cup there.",
+  "option1": "go to cabinet 1",
+  "confidence1": 30,
+  "reasoning2": "We don't know what's in cabinet 1, but it's a valid option to try. If it's empty, we can put the hot cup there.",
+  "option2": "go to cabinet 2",
+  "confidence2": 40,
+  "reasoning3": "We've been trying to get to cabinet 2 for a while now. If we can finally get there, we might be able to put the hot cup in it.",
+  "option3": "go to cabinet 6",
+  "confidence3": 30,
+  "best_action": 2
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 16
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have explored several cabinets and shelves, but none of them have the hot cup. We need to find the hot cup and put it in a cabinet.",
+    "next_objective": "Find the hot cup on a cabinet and put it in another cabinet.",
+    "reasoning1": "We know that there is a cup on cabinet 3, so we should go there to examine it.",
+    "option1": "go to cabinet 3",
+    "confidence1": 60,
+    "reasoning2": "We can examine cabinet 3 to see if the hot cup is there, and then we can put it in another cabinet.",
+    "option2": "examine cabinet 3",
+    "confidence2": 20,
+    "reasoning3": "We can try to go to cabinet 1 or cabinet 2, but we don't know if the hot cup is there.",
+    "option3": "go to cabinet 1",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 17
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have already arrived at the cabinet 3, which contains a hot cup. The remaining task is to put the hot cup in a cabinet. However, the current cabinet 3 is not the target cabinet for the task. We need to find a different cabinet to put the hot cup in.",
+  "next_objective": "Find a suitable cabinet to put the hot cup in",
+  "reasoning1": "Examining cabinet 3 may provide more information about the contents and help us decide which cabinet to put the hot cup in",
+  "option1": "examine cabinet 3",
+  "confidence1": 20,
+  "reasoning2": "Going to cabinet 1 or 2 might bring us closer to the target cabinet, as we have been alternating between these two cabinets in our previous steps",
+  "option2": "go to cabinet 1",
+  "confidence2": 40,
+  "reasoning3": "Alternatively, we could try going to cabinet 6, which has been a target in our previous steps, but we need to be more confident about this option",
+  "option3": "go to cabinet 6",
+  "confidence3": 40,
+  "best_action": 2
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 18
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have been exploring the environment, visiting various cabinets, and checking their contents. The goal is to put a hot cup in a cabinet, and we have seen a cup on cabinet 3, but we need to find a hot cup and put it in a cabinet.",
+    "next_objective": "Find a hot cup and put it in a cabinet",
+    "reasoning1": "Going to cabinet 3 will allow us to examine the cup and see if it's hot.",
+    "option1": "go to cabinet 3",
+    "confidence1": 70,
+    "reasoning2": "Examining cabinet 6 might reveal a hot cup or other useful items.",
+    "option2": "examine cabinet 6",
+    "confidence2": 15,
+    "reasoning3": "Going to cabinet 2 might also reveal a hot cup or other useful items.",
+    "option3": "go to cabinet 2",
+    "confidence3": 15,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 19
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have been moving around the room, examining and going to various cabinets, but we haven't found a hot cup or opened any cabinets to place it in. We know there's a cabinet 3 with a cup 1 on it, but we haven't tried to use it for the task.",
+  "next_objective": "Open cabinet 3 to place the hot cup in it",
+  "reasoning1": "Going to cabinet 3 is a good option because we know there's a cup on it, and it might be a good place to put a hot cup.",
+  "option1": "go to cabinet 3",
+  "confidence1": 30,
+  "reasoning2": "Examining cabinet 3 could give us more information about its contents and whether it's a suitable place for the hot cup.",
+  "option2": "examine cabinet 3",
+  "confidence2": 40,
+  "reasoning3": "Opening cabinet 3 would allow us to place the hot cup in it, which is the primary task goal.",
+  "option3": "open cabinet 3",
+  "confidence3": 30,
+  "best_action": 3
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 20
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have been able to reach cabinet 3, where we see a cup 1 and a vase 2. However, we still need to put a hot cup in a cabinet. Our goal is to find the correct cabinet and perform the task.",
+  "next_objective": "Put a hot cup in cabinet 3",
+  "reasoning1": "Since we are already at cabinet 3, examining it could give us more information about what we need to do next.",
+  "option1": "examine cabinet 3",
+  "confidence1": 50,
+  "reasoning2": "Going to cabinet 1 might not be directly helpful, but it's a valid action to try and see if it has any connection to our task.",
+  "option2": "go to cabinet 1",
+  "confidence2": 20,
+  "reasoning3": "Going to cabinet 2 could be a good alternative, as we have been trying to reach it for some time now.",
+  "option3": "go to cabinet 2",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 21
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have located a cabinet with a cup, but the task is to put a hot cup in a cabinet. The current cabinet is not the target cabinet, and the cup is not the hot cup. The task goal remains unachieved.",
+  "next_objective": "Reach the target cabinet and the hot cup",
+  "reasoning1": "The target cabinet is not yet identified, and the current cabinet is not the goal. Moving to a different cabinet might help achieve the task.",
+  "option1": "go to cabinet 2",
+  "confidence1": 40,
+  "reasoning2": "Moving to a cabinet with a high probability of having a hot cup will directly progress toward the task goal.",
+  "option2": "go to cabinet 6",
+  "confidence2": 30,
+  "reasoning3": "Since the current cabinet has a cup but not the hot cup, examining it might provide more information about the hot cup's location.",
+  "option3": "examine cabinet 3",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 22
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "So far, the agent has been moving between different cabinets without achieving the task goal. The current goal is to put a hot cup in the cabinet. The agent has visited cabinets 1, 2, 3, 6, but none of them seem to have a hot cup. The agent needs to find the hot cup and the target cabinet.",
+    "next_objective": "Find the hot cup and the target cabinet.",
+    "reasoning1": "Examine cabinet 6 to see if it has the hot cup or the target cabinet.",
+    "option1": "examine cabinet 6",
+    "confidence1": 30,
+    "reasoning2": "Go to cabinet 3 to see if it has the hot cup, as it was previously seen with a cup and a vase.",
+    "option2": "go to cabinet 3",
+    "confidence2": 40,
+    "reasoning3": "Go to cabinet 2 to see if it has the hot cup or the target cabinet, as it was previously visited but not examined.",
+    "option3": "go to cabinet 2",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 23
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have been moving between different cabinets without finding a way to put the hot cup in cabinet. The cabinet 3 has a cup, but you need to put the hot cup in the cabinet. You need to focus on opening the cabinet where the hot cup is.",
+  "next_objective": "Put the hot cup in cabinet 6.",
+  "reasoning1": "You should go to cabinet 6, as it is the cabinet where the hot cup is supposed to be put.",
+  "option1": "go to cabinet 6",
+  "confidence1": 40,
+  "reasoning2": "Opening cabinet 2 might give you access to the hot cup, allowing you to put it in cabinet 6.",
+  "option2": "examine cabinet 2",
+  "confidence2": 30,
+  "reasoning3": "Going to cabinet 3 might give you another chance to find the hot cup, but it's not as direct as going to cabinet 6 or examining cabinet 2.",
+  "option3": "go to cabinet 3",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 24
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have been moving between different cabinets but haven't found the hot cup or put it in a cabinet. Your current goal is to put the hot cup in a cabinet.",
+    "next_objective": "Find the hot cup and put it in a cabinet",
+    "reasoning1": "Examine cabinet 6 to see if the hot cup is inside.",
+    "option1": "examine cabinet 6",
+    "confidence1": 60,
+    "reasoning2": "Go to cabinet 3 to check if the hot cup is there since you have seen a cup in the previous observations.",
+    "option2": "go to cabinet 3",
+    "confidence2": 30,
+    "reasoning3": "Going to cabinet 2 is also a viable option as you have been to this cabinet before and seen a closed cabinet, maybe you can try opening it or finding the hot cup inside.",
+    "option3": "go to cabinet 2",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 25
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have arrived at loc 20 with a view of cabinet 3, which contains a cup 1 and a vase 2. However, the goal is to put a hot cup in a cabinet. It seems that the cup 1 is on the same cabinet where you need to put the hot cup. The actions taken so far have not made significant progress towards the goal, as they involved going to different cabinets without achieving the goal.",
+    "next_objective": "Find the hot cup and put it in cabinet 3",
+    "reasoning1": "The cup 1 is already on cabinet 3, so it's a good opportunity to examine the cabinet and the cup to see if it's the hot cup we need to put in the cabinet.",
+    "option1": "examine cabinet 3",
+    "confidence1": 80,
+    "reasoning2": "We need to find the hot cup, and the cup 1 on cabinet 3 could be it. Examining it will help us determine if it's the correct cup.",
+    "option2": "examine cup 1",
+    "confidence2": 10,
+    "reasoning3": "Although we've already been to cabinet 3, we should try to go to cabinet 3 again to see if we can find any other objects or clues that might help us achieve the goal.",
+    "option3": "go to cabinet 3",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 26
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "I have been examining cabinet 3, but I still need to put the hot cup in the cabinet. The task goal is to put a hot cup in cabinet, but I don't see the hot cup in my current location.",
+    "next_objective": "Locate the hot cup and move it to the cabinet.",
+    "reasoning1": "Since the hot cup is not on cabinet 3, I need to examine other locations to find it.",
+    "option1": "examine cabinet 6",
+    "confidence1": 30,
+    "reasoning2": "Moving to cabinet 6 could be a good option, as it is one of the cabinets I have been trying to reach.",
+    "option2": "go to cabinet 6",
+    "confidence2": 40,
+    "reasoning3": "Looking around my current location could help me find the hot cup or other clues.",
+    "option3": "look",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 27
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have been navigating between different cabinets, but we still need to find the hot cup and put it in the cabinet. We also need to consider that cabinet 6 is closed and we have not made any progress in opening or examining it.",
+    "next_objective": "Opening or examining cabinet 6",
+    "reasoning1": "We should try to open cabinet 6 to see if the hot cup is inside.",
+    "option1": "open cabinet 6",
+    "confidence1": 60,
+    "reasoning2": "If cabinet 6 is open, we can examine it and see if the hot cup is inside. This could be a more efficient way to complete the task.",
+    "option2": "examine cabinet 6",
+    "confidence2": 20,
+    "reasoning3": "Going to cabinet 3 might not directly progress toward the task goal, but it could be useful if we find the hot cup there.",
+    "option3": "go to cabinet 3",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 28
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "No progress has been made towards the task goal. We are still at the same location, and the cabinet 3 has a cup and a vase on it. The closest cabinet to the goal (cabinet 6) is still closed.",
+    "next_objective": "Open the cabinet 6 to progress towards the task goal.",
+    "reasoning1": "Going to cabinet 6 is a good option as it is the closest cabinet to the goal, and opening it might provide a clear path to the hot cup.",
+    "option1": "go to cabinet 6",
+    "confidence1": 60,
+    "reasoning2": "Taking the cup from cabinet 3 is not the best option as it is not the goal, and it might not be the hot cup we need. Also, it might be blocked by the vase.",
+    "option2": "take cup 1 from cabinet 3",
+    "confidence2": 20,
+    "reasoning3": "Examining cabinet 3 again might not provide any new information, and it is not a direct action towards the goal.",
+    "option3": "examine cabinet 3",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 29
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The goal is to put a hot cup in cabinet. However, I have been circling between loc 26 and cabinet 3, which contains a cup and a vase, but no hot cup. I need to find a cabinet with a hot cup or go to the location of the hot cup.",
+    "next_objective": "Locate a cabinet with a hot cup or go to the location of the hot cup",
+    "reasoning1": "Examining cabinet 6 might give me information about its contents or a possible location of the hot cup.",
+    "option1": "examine cabinet 6",
+    "confidence1": 80,
+    "reasoning2": "Going to cabinet 3 might give me another chance to find the hot cup, and I can examine it again.",
+    "option2": "go to cabinet 3",
+    "confidence2": 10,
+    "reasoning3": "Going to cabinet 2 might give me another option to find the hot cup, but I'm not sure if it's the best choice.",
+    "option3": "go to cabinet 2",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 30
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The task goal is to put a hot cup in a cabinet, but there is a cup 1 on the cabinet 3, and a vase 2. The cabinets 2 and 6 are closed. We need to put the cup 1 in a cabinet.",
+  "next_objective": "Find an open cabinet to put the cup 1 in",
+  "reasoning1": "Examine the cabinet 3 to see if there is a way to put the cup 1 in it or find another cup to put in it.",
+  "option1": "examine cabinet 3",
+  "confidence1": 40,
+  "reasoning2": "Go to cabinet 6, which is closed, but it might be a distraction to find another cabinet.",
+  "option2": "go to cabinet 6",
+  "confidence2": 30,
+  "reasoning3": "Go to cabinet 2, which is closed, but it might be a distraction to find another cabinet.",
+  "option3": "go to cabinet 2",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 31
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have been examining cabinet 3 multiple times, but you have not taken any action to put a hot cup in cabinet. You need to take a cup and put it in a cabinet.",
+    "next_objective": "Put a hot cup in cabinet.",
+    "reasoning1": "Taking a cup from cabinet 3 would be a good start.",
+    "option1": "take cup 1 from cabinet 3",
+    "confidence1": 60,
+    "reasoning2": "You need to put a cup in a cabinet, and taking one from cabinet 3 would give you the necessary item.",
+    "option2": "go to cabinet 2",
+    "confidence2": 20,
+    "reasoning3": "You need to choose a cabinet to put the cup in, and cabinet 2 is the only other cabinet you have visited.",
+    "option3": "go to cabinet 6",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] take cup 1 from cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 32
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You pick up the cup 1 from the cabinet 3.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'examine cup 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put cup 1 in/on cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have picked up the cup 1 from the cabinet 3. However, the task goal is to put the hot cup in the cabinet, so you still need to put the cup in the cabinet.",
+    "next_objective": "Put the cup in the cabinet",
+    "reasoning1": "This action will help complete the task goal of putting the cup in the cabinet.",
+    "option1": "put cup 1 in/on cabinet 3",
+    "confidence1": 80,
+    "reasoning2": "Examining the cabinet again may give more information about the current situation.",
+    "option2": "examine cabinet 3",
+    "confidence2": 10,
+    "reasoning3": "Since you have the cup and you were at the cabinet, going back to the cabinet might be a good next step.",
+    "option3": "go to cabinet 3",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] put cup 1 in/on cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 33
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You put the cup 1 in/on the cabinet 3.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "A hot cup has been put in cabinet 3, but the task goal is to put a hot cup in cabinet, implying there may be other locations with hot cups or other cabinets to consider. The current environment has multiple cabinets and a cup on cabinet 3, but the hot cup status is unknown.",
+    "next_objective": "Locate a hot cup and a cabinet to put it in",
+    "reasoning1": "Examine cabinet 3 to confirm the presence of a hot cup and understand the environment.",
+    "option1": "examine cabinet 3",
+    "confidence1": 80,
+    "reasoning2": "Considering the presence of a cup on cabinet 3, going to cabinet 2 might reveal a hot cup or another cabinet to put it in.",
+    "option2": "go to cabinet 2",
+    "confidence2": 10,
+    "reasoning3": "Go to cabinet 6 to see if it has a hot cup or is a suitable location to put a hot cup.",
+    "option3": "go to cabinet 6",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 34
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "A cup has been taken from cabinet 3, but not put into it. The task remains incomplete.",
+    "next_objective": "Put the cup into cabinet 3.",
+    "reasoning1": "This action helps complete the task because the cup is already in hand.",
+    "option1": "put cup 1 in/on cabinet 3",
+    "confidence1": 80,
+    "reasoning2": "This action helps complete the task because it's the only remaining step to complete the task.",
+    "option2": "put cup 1 in/on cabinet 3",
+    "confidence2": 20,
+    "reasoning3": "This action helps complete the task because it's a valid alternative to put the cup in cabinet 3.",
+    "option3": "put cup 1 in/on cabinet 3",
+    "confidence3": 0,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 35
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 13. On the cabinet 1, you see a saltshaker 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take saltshaker 1 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The goal of putting a hot cup in cabinet has been achieved, but it was done incorrectly as the cup was taken from cabinet 3 and then put back in the same cabinet. The actual task is to put the hot cup in a cabinet, but since the cup was already taken, the goal is now to put it in a cabinet. The current state is at cabinet 1 with a saltshaker. The objective is to put the cup in a cabinet, and there are several cabinets to choose from.",
+  "next_objective": "Put the cup in a cabinet.",
+  "reasoning1": "The goal is to put the cup in a cabinet, and going to cabinet 3 would allow us to put the cup in a cabinet.",
+  "option1": "go to cabinet 3",
+  "confidence1": 80,
+  "reasoning2": "Going to cabinet 2 could potentially allow us to put the cup in a cabinet.",
+  "option2": "go to cabinet 2",
+  "confidence2": 10,
+  "reasoning3": "Going to cabinet 1 would not be helpful as it already contains a saltshaker, and we need to put the cup in a cabinet.",
+  "option3": "go to cabinet 1",
+  "confidence3": 10,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 36
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "A cup has been taken from cabinet 3, but it's not in a hot state, and it has been put back in cabinet 3. The task goal is still to put a hot cup in cabinet.",
+  "next_objective": "Find a hot cup and put it in cabinet 6",
+  "reasoning1": "Going to cabinet 6 might reveal a hot cup or allow us to get one from another location.",
+  "option1": "go to cabinet 6",
+  "confidence1": 60,
+  "reasoning2": "Going to cabinet 2 might reveal a hot cup or allow us to get one from another location.",
+  "option2": "go to cabinet 2",
+  "confidence2": 20,
+  "reasoning3": "Examining cabinet 3 again might give us a new opportunity to find or use the cup.",
+  "option3": "examine cabinet 3",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 37
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 26. The cabinet 6 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 6', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 6']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have been to various locations and cabinets, but you still need to find a way to put the hot cup in a cabinet. You have a cup in your hand, but you can't put it in the cabinet because it's closed.",
+    "next_objective": "Open cabinet 6 and put the cup inside.",
+    "reasoning1": "Opening cabinet 6 will give you access to put the cup inside, completing the task.",
+    "option1": "open cabinet 6",
+    "confidence1": 70,
+    "reasoning2": "Going to cabinet 3 where you have the cup might be a good idea, but it's not the most direct way to complete the task.",
+    "option2": "go to cabinet 3",
+    "confidence2": 30,
+    "reasoning3": "Examining cabinet 6 might give you more information about how to open it, but it's not a direct action towards completing the task.",
+    "option3": "examine cabinet 6",
+    "confidence3": 0,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 38
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: You arrive at loc 20. On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have examined cabinet 3, picked up a cup, and put it back in the cabinet. However, the task goal is to put a hot cup in a cabinet, but there's no information about the cup's temperature. Since the goal mentions a 'hot cup,' we should aim to get a hot cup or a means to make it hot. However, you don't have a hot cup, and the action of taking the cup from cabinet 3 doesn't help with the task.",
+    "next_objective": "Get a hot cup or a means to make it hot",
+    "reasoning1": "Examine cabinet 3 again to see if you can find a way to get a hot cup.",
+    "option1": "examine cabinet 3",
+    "confidence1": 80,
+    "reasoning2": "Go to the coffeemachine 1, which might be able to produce a hot cup of coffee.",
+    "option2": "go to coffeemachine 1",
+    "confidence2": 10,
+    "reasoning3": "Going to cabinet 6 might lead to finding a hot cup or a means to make it hot.",
+    "option3": "go to cabinet 6",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 39
+----------
+[OBS] Task: put a hot cup in cabinet.
+Observation: On the cabinet 3, you see a cup 1, and a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take cup 1 from cabinet 3', 'take vase 2 from cabinet 3']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have taken the cup 1 from the cabinet 3 but still haven't put it in a cabinet, and the task goal is to put a hot cup in a cabinet. You also see a vase 2 in the cabinet 3.",
+    "next_objective": "Put the cup 1 in a cabinet",
+    "reasoning1": "This action will allow you to put the cup 1 in a cabinet, completing the task goal.",
+    "option1": "go to cabinet 2",
+    "confidence1": 20,
+    "reasoning2": "This action will allow you to put the cup 1 in a cabinet, completing the task goal.",
+    "option2": "go to cabinet 1",
+    "confidence2": 30,
+    "reasoning3": "This action will allow you to put the cup 1 in a cabinet, completing the task goal.",
+    "option3": "go to cabinet 6",
+    "confidence3": 50,
+    "best_action": 3
+}
+[CHOSEN_ACTION] go to cabinet 6
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+
+Episode finished at step 39. Final score: 0.0

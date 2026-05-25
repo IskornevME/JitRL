@@ -15,13 +15,26 @@ except ImportError:
 
 
 class CrossEpisodeMemory:
-    def __init__(self, base_dir: str, gamma: float = 0.95, llm_model: str = "gpt-4", eval_llm_model: str = None, vector_dim: int = 1536, embedding_model: str = "text-embedding-ada-002"):
+    def __init__(
+        self,
+        base_dir: str,
+        gamma: float = 0.95,
+        llm_model: str = "gpt-4",
+        eval_llm_model: str = None,
+        vector_dim: int = 1536,
+        embedding_model: str = "text-embedding-ada-002",
+        benchmark: str = "jericho",
+        eval_traj_max_tokens: int = 768
+    ):
         self.base_dir = base_dir
         self.gamma = gamma
         self.llm_model = llm_model
         self.eval_llm_model = eval_llm_model or llm_model  # Use eval_llm_model if provided, otherwise use llm_model
         self.vector_dim = vector_dim
         self.embedding_model = embedding_model
+        self.benchmark = benchmark
+        self.is_alfworld = benchmark == "alfworld"
+        self.eval_traj_max_tokens = eval_traj_max_tokens
         os.makedirs(self.base_dir, exist_ok=True)
         self.episodes_path = os.path.join(self.base_dir, 'episodes.jsonl')
         self.episodes_abstract_path = os.path.join(self.base_dir, 'episode_abstract.jsonl')
@@ -37,31 +50,53 @@ class CrossEpisodeMemory:
         self._init_vector_database()
 
     def _init_vector_database(self):
-        """Initialize dual Faiss vector databases (history + state) and OpenAI embedding."""
-        # Paths for dual indexes
+        """
+        Initialize retrieval storage.
+
+        Jericho:
+            dual FAISS indexes over history/state embeddings.
+
+        ALFWorld:
+            Jaccard-only retrieval over stored deterministic text metadata.
+            No FAISS, no OpenAI embeddings, no OPENAI_API_KEY2.
+        """
         self.history_index_path = os.path.join(self.base_dir, 'history_vectors.index')
         self.state_index_path = os.path.join(self.base_dir, 'state_vectors.index')
         self.step_metadata_path = os.path.join(self.base_dir, 'step_metadata.pkl')
 
-        # Check if OpenAI embedding is available (skip test for now to avoid API call during init)
+        # ALFWorld path: metadata-only storage.
+        if self.is_alfworld:
+            self.encoder_available = False
+            self.history_index = None
+            self.state_index = None
+
+            if os.path.exists(self.step_metadata_path):
+                with open(self.step_metadata_path, 'rb') as f:
+                    self.step_metadata = pickle.load(f)
+            else:
+                self.step_metadata = []
+
+            print(
+                "Using Jaccard-only retrieval for ALFWorld "
+                "(FAISS/OpenAI embeddings disabled)."
+            )
+            return
+
+        # Jericho path: original FAISS + OpenAI embeddings.
         self.encoder_available = True
         print(f"Using OpenAI embedding model: {self.embedding_model} (dimension: {self.vector_dim})")
 
-        # Initialize or load dual Faiss indexes
         if faiss is not None and self.encoder_available:
-            # History index (for historical summary)
             if os.path.exists(self.history_index_path):
                 self.history_index = faiss.read_index(self.history_index_path)
             else:
                 self.history_index = faiss.IndexFlatIP(self.vector_dim)
 
-            # State index (for current state)
             if os.path.exists(self.state_index_path):
                 self.state_index = faiss.read_index(self.state_index_path)
             else:
                 self.state_index = faiss.IndexFlatIP(self.vector_dim)
 
-            # Load metadata
             if os.path.exists(self.step_metadata_path):
                 with open(self.step_metadata_path, 'rb') as f:
                     self.step_metadata = pickle.load(f)
@@ -71,21 +106,234 @@ class CrossEpisodeMemory:
             self.history_index = None
             self.state_index = None
             self.step_metadata = []
+
             if faiss is None:
                 print("Warning: Faiss not available, vector database disabled")
             elif not self.encoder_available:
                 print("Warning: OpenAI embedding not available, vector database disabled")
     
     def _save_vector_database(self):
-        """Save the dual Faiss indexes and metadata to disk."""
-        if self.history_index is not None:
-            faiss.write_index(self.history_index, self.history_index_path)
-        if self.state_index is not None:
-            faiss.write_index(self.state_index, self.state_index_path)
-        if self.step_metadata:
-            with open(self.step_metadata_path, 'wb') as f:
-                pickle.dump(self.step_metadata, f)
-    
+        """
+        Save retrieval storage to disk.
+
+        For ALFWorld this saves only metadata for Jaccard-only retrieval.
+        For Jericho this additionally saves FAISS indexes.
+        """
+        if not self.is_alfworld:
+            if self.history_index is not None:
+                faiss.write_index(self.history_index, self.history_index_path)
+
+            if self.state_index is not None:
+                faiss.write_index(self.state_index, self.state_index_path)
+
+        with open(self.step_metadata_path, 'wb') as f:
+            pickle.dump(self.step_metadata, f)
+
+
+    def _safe_text(self, value: Any) -> str:
+        if value is None:
+            return ""
+        return str(value).strip()
+
+
+    def _split_task_conditioned_state(self, state: str) -> tuple[str, str]:
+        """
+        Parse states returned by ALFWorldEnvWrapper:
+
+            Task: ...
+            Observation: ...
+
+        Returns:
+            task_desc, observation_without_task_prefix
+        """
+        state = self._safe_text(state)
+        if not state:
+            return "", ""
+
+        task_desc = ""
+        observation_lines = []
+
+        for line in state.splitlines():
+            stripped = line.strip()
+            lower = stripped.lower()
+
+            if lower.startswith("task:"):
+                task_desc = stripped.split(":", 1)[1].strip()
+                continue
+
+            if lower.startswith("observation:"):
+                observation_part = stripped.split(":", 1)[1].strip()
+                if observation_part:
+                    observation_lines.append(observation_part)
+                continue
+
+            if stripped:
+                observation_lines.append(stripped)
+
+        return task_desc, "\n".join(observation_lines).strip()
+
+
+    def _extract_task_desc(self, states: List[str], current_step: int, info=None) -> str:
+        if info and info.get("task_desc"):
+            return self._safe_text(info.get("task_desc"))
+
+        # Prefer current state, then fallback to earlier states.
+        candidate_indices = [current_step] + list(range(len(states)))
+        seen = set()
+
+        for idx in candidate_indices:
+            if idx in seen or idx < 0 or idx >= len(states):
+                continue
+            seen.add(idx)
+
+            task_desc, _ = self._split_task_conditioned_state(states[idx])
+            if task_desc:
+                return task_desc
+
+        return ""
+
+
+    def _format_recent_actions_for_retrieval(
+        self,
+        actions: List[str],
+        current_step: int,
+        window: int = 4,
+    ) -> str:
+        """
+        Use only actions that happened BEFORE the current state/action.
+        For storage at step i, action[i] is the action taken from state[i],
+        so history should use actions[:i].
+        """
+        if not actions or current_step <= 0:
+            return "RECENT_ACTIONS: none"
+
+        start = max(0, current_step - window)
+        recent_actions = [
+            self._safe_text(action)
+            for action in actions[start:current_step]
+            if self._safe_text(action)
+        ]
+
+        if not recent_actions:
+            return "RECENT_ACTIONS: none"
+
+        lines = ["RECENT_ACTIONS:"]
+        for idx, action in enumerate(recent_actions, start=1):
+            lines.append(f"{idx}. {action}")
+
+        return "\n".join(lines)
+
+
+    def _build_alfworld_retrieval_texts(
+        self,
+        states: List[str],
+        actions: List[str],
+        current_step: int,
+        info=None,
+    ) -> tuple[str, str]:
+        """
+        Build deterministic texts for ALFWorld Jaccard-only retrieval.
+
+        Returns:
+            trajectory_context:
+                TASK + RECENT_ACTIONS
+
+            current_env_info:
+                TASK + CURRENT_OBSERVATION + optional INVENTORY
+
+        We intentionally do NOT include admissible_commands / info["valid"].
+        They are useful as action constraints, but noisy as retrieval features.
+        """
+        if not states:
+            return "", ""
+
+        current_step = min(max(current_step, 0), len(states) - 1)
+
+        task_desc = self._extract_task_desc(
+            states=states,
+            current_step=current_step,
+            info=info,
+        )
+
+        _, current_observation = self._split_task_conditioned_state(states[current_step])
+        if not current_observation:
+            current_observation = self._safe_text(states[current_step])
+
+        inventory = ""
+        if info:
+            inventory = self._safe_text(info.get("inv", ""))
+
+        recent_actions_text = self._format_recent_actions_for_retrieval(
+            actions=actions,
+            current_step=current_step,
+            window=4,
+        )
+
+        history_parts = []
+        if task_desc:
+            history_parts.append(f"TASK: {task_desc}")
+        history_parts.append(recent_actions_text)
+        trajectory_context = "\n".join(history_parts).strip()
+
+        state_parts = []
+        if task_desc:
+            state_parts.append(f"TASK: {task_desc}")
+        state_parts.append(f"CURRENT_OBSERVATION: {current_observation}")
+        if inventory:
+            state_parts.append(f"INVENTORY: {inventory}")
+        current_env_info = "\n".join(state_parts).strip()
+
+        return trajectory_context, current_env_info
+
+
+    def _normalize_embedding(self, vector) -> Optional[np.ndarray]:
+        if vector is None:
+            return None
+
+        vector = np.asarray(vector, dtype=np.float32)
+
+        if vector.ndim != 1:
+            vector = vector.reshape(-1)
+
+        if vector.shape[0] != self.vector_dim:
+            print(
+                f"Warning: embedding dimension mismatch: "
+                f"expected {self.vector_dim}, got {vector.shape[0]}"
+            )
+            return None
+
+        return vector / (np.linalg.norm(vector) + 1e-8)
+
+
+    def _embed_text(self, text: str) -> Optional[np.ndarray]:
+        vector = get_embedding_with_retries(text, model=self.embedding_model)
+        return self._normalize_embedding(vector)
+
+
+    def _encode_alfworld_trajectory_context(
+        self,
+        states: List[str],
+        actions: List[str],
+        current_step: int,
+        current_summary: str = None,
+        info=None,
+    ):
+        """
+        Compatibility method for ALFWorld.
+
+        ALFWorld uses Jaccard-only retrieval, so we return deterministic texts
+        and no embedding vectors.
+        """
+        trajectory_context, current_env_info = self._build_alfworld_retrieval_texts(
+            states=states,
+            actions=actions,
+            current_step=current_step,
+            info=info,
+        )
+
+        return trajectory_context, current_env_info, None, None
+
+
     def clear_vector_database(self, save_to_disk: bool = True):
         """
         Clear all vectors and metadata from the dual vector databases, and optionally delete prompt history.
@@ -191,6 +439,15 @@ class CrossEpisodeMemory:
         if not self.encoder_available:
             return None, None, None, None
 
+        if self.is_alfworld:
+            return self._encode_alfworld_trajectory_context(
+                states=states,
+                actions=actions,
+                current_step=current_step,
+                current_summary=current_summary,
+                info=info,
+            )
+
         # First generate earlier summary using our updated function
         # Create game_history from states and actions for the summary
         earlier_summary = current_summary
@@ -244,6 +501,45 @@ class CrossEpisodeMemory:
             step_index: Index of the current step
             episode_data: Data for the entire episode
         """
+        if self.is_alfworld:
+            steps = episode_data.get('steps', [])
+            if step_index >= len(steps):
+                return
+
+            step_data = steps[step_index]
+
+            trajectory_context, current_env_info = self._build_alfworld_retrieval_texts(
+                states=states,
+                actions=actions,
+                current_step=step_index,
+                info=None,
+            )
+
+            future_rewards = []
+            for u in range(step_index, len(steps)):
+                step_reward = steps[u].get('llm_step_score', 0)
+                if step_reward == 0:
+                    step_reward = steps[u].get('reward', 0)
+                future_rewards.append(step_reward)
+
+            step_metadata = {
+                'episode_timestamp': episode_data.get('timestamp'),
+                'episode_number': self.current_episode_number,
+                'step_data': step_data.copy(),
+                'episode_final_score': episode_data.get('final_score'),
+                'episode_success': episode_data.get('success'),
+                'trajectory_context': trajectory_context,
+                'current_env_info': current_env_info,
+                'future_rewards': future_rewards,
+            }
+
+            self.step_metadata.append(step_metadata)
+
+            print(
+                f"Stored step {step_index} in Jaccard-only memory "
+                f"(metadata entries: {len(self.step_metadata)})"
+            )
+            return
         if self.history_index is None or self.state_index is None or not self.encoder_available:
             return
 
@@ -603,7 +899,9 @@ class CrossEpisodeMemory:
                 final_score=final_score,
                 success=success,
                 llm_model=self.eval_llm_model,
-                temperature=0.8
+                temperature=0.8,
+                benchmark=self.benchmark,
+                max_tokens=self.eval_traj_max_tokens,
             )
         print(f"Generated step scores: {step_scores}")
         print(f"Generated step reasonings: {len(step_reasonings)} entries")
@@ -624,7 +922,8 @@ class CrossEpisodeMemory:
             episode['steps'].append(step)
 
         if not success and episode['steps']:
-            episode['steps'][-1]['reward'] = -10
+            failure_penalty = -3 if self.is_alfworld else -10
+            episode['steps'][-1]['reward'] = failure_penalty
 
         # Store all steps in vector database after episode is complete
         for i in range(num_steps):
@@ -678,23 +977,174 @@ class CrossEpisodeMemory:
 
         return inter / union if union > 0 else 0.0
 
-    def retrieve_similar(self, game_history, current_state: str, current_summary: str = None, k: int = 3, r=0.9, use_vector: bool = True, info=None) -> List[Dict[str, Any]]:
-        """
-        Retrieve k most similar trajectory segments from all episodes using vector embeddings.
 
-        Args:
-            game_history: Current game history
-            current_state: The current state to append to the trajectory
-            current_summary: Current trajectory summary
-            k: Number of similar trajectories to retrieve
-            r: Similarity threshold
-            use_vector: Must be True (vector-based retrieval only)
-            info: Game environment info dictionary
-
-        Returns:
-            List of similar trajectories with similarity scores
+    def retrieve_similar_with_jaccard_only(
+        self,
+        game_history: List[Dict[str, Any]],
+        current_state: str,
+        current_summary: str = None,
+        k: int = 3,
+        r: float = 0.3,
+        info=None,
+    ) -> List[Dict[str, Any]]:
         """
-        print(f"retrieve similar (method: vector)")
+        Retrieve similar ALFWorld steps using only deterministic text + Jaccard.
+
+        No FAISS.
+        No embeddings.
+        No OPENAI_API_KEY2.
+        """
+        query_states = [entry.get('state', '') for entry in game_history]
+        query_actions = [entry.get('action', '') for entry in game_history]
+        query_states.append(current_state)
+
+        step_count = len(game_history)
+        max_steps = 20
+
+        if step_count >= max_steps:
+            dynamic_threshold = r - 0.1
+        else:
+            threshold_decrease = 0.1 * (step_count / max_steps)
+            dynamic_threshold = r - threshold_decrease
+
+        dynamic_threshold = max(0.0, dynamic_threshold)
+
+        trajectory_context, current_env_info = self._build_alfworld_retrieval_texts(
+            states=query_states,
+            actions=query_actions,
+            current_step=len(query_states) - 1,
+            info=info,
+        )
+
+        query_current_tokens = self._tokenize(current_env_info)
+        query_history_tokens = self._tokenize(trajectory_context)
+
+        if not self.step_metadata:
+            print("Jaccard-only memory is empty")
+            return []
+
+        all_trajectories = []
+        filtered_trajectories = []
+
+        for metadata in self.step_metadata:
+            step_data = metadata.get('step_data', {})
+
+            history_current_state = metadata.get('current_env_info', '')
+            history_past_states = metadata.get('trajectory_context', '')
+
+            current_tokens = self._tokenize(history_current_state)
+            history_tokens = self._tokenize(history_past_states)
+
+            state_jaccard = self._jaccard(query_current_tokens, current_tokens, ngram=4)
+            history_jaccard = self._jaccard(query_history_tokens, history_tokens, ngram=1)
+
+            similarity = 0.3 * history_jaccard + 0.7 * state_jaccard
+
+            future_rewards = metadata.get('future_rewards', [])
+            discounted_return = 0.0
+
+            for u, step_reward in enumerate(future_rewards):
+                try:
+                    step_reward = float(step_reward or 0)
+                except (TypeError, ValueError):
+                    step_reward = 0.0
+
+                discount = self.gamma ** u
+                discounted_return += discount * step_reward
+
+            result = {
+                'step': step_data,
+                'trajectory_context': history_past_states,
+                'current_env_info': history_current_state,
+                'action': step_data.get('action', ''),
+                'hist_sim': 0.0,
+                'state_sim': 0.0,
+                'jaccard_sim1': history_jaccard,
+                'jaccard_sim2': state_jaccard,
+                'similarity': similarity,
+                'reward': step_data.get('reward', 0),
+                'llm_step_score': step_data.get('llm_step_score', 0),
+                'discounted_reward': discounted_return,
+                'episode_final_score': metadata.get('episode_final_score', 0),
+                'episode_number': metadata.get('episode_number', 0),
+                'step_index': step_data.get('step_num', 0),
+            }
+
+            item = (similarity, discounted_return, result)
+            all_trajectories.append(item)
+
+            if similarity >= dynamic_threshold:
+                filtered_trajectories.append(item)
+
+        filtered_trajectories.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        all_trajectories.sort(key=lambda x: (x[0], x[1]), reverse=True)
+
+        selected = filtered_trajectories[:k]
+
+        print("\n=== Jaccard-only Retrieval ===")
+        print(f"Step count: {step_count}, Dynamic threshold: {dynamic_threshold:.3f}")
+        print(f"Current trajectory context:\n{trajectory_context}")
+        print(f"Current info:\n{current_env_info}")
+
+        if selected:
+            print(f"\nTop {len(selected)} matches above threshold:")
+            for rank, (_, discounted_return, result) in enumerate(selected, start=1):
+                print(
+                    f"  #{rank}: sim={result['similarity']:.4f}, "
+                    f"state_jaccard={result['jaccard_sim2']:.4f}, "
+                    f"history_jaccard={result['jaccard_sim1']:.4f}, "
+                    f"return={discounted_return:.4f}, "
+                    f"action={result['action']}"
+                )
+        else:
+            print("\nNo matches above threshold.")
+            if all_trajectories:
+                print("Best below-threshold matches:")
+                for rank, (_, discounted_return, result) in enumerate(all_trajectories[:min(k, 3)], start=1):
+                    print(
+                        f"  #{rank}: sim={result['similarity']:.4f}, "
+                        f"state_jaccard={result['jaccard_sim2']:.4f}, "
+                        f"history_jaccard={result['jaccard_sim1']:.4f}, "
+                        f"return={discounted_return:.4f}, "
+                        f"action={result['action']}"
+                    )
+
+        print("=" * 50)
+
+        return selected
+
+
+    def retrieve_similar(
+        self,
+        game_history,
+        current_state: str,
+        current_summary: str = None,
+        k: int = 3,
+        r=0.9,
+        use_vector: bool = True,
+        info=None,
+    ) -> List[Dict[str, Any]]:
+        """
+        Retrieve k most similar trajectory segments.
+
+        ALFWorld:
+            Jaccard-only deterministic retrieval.
+
+        Jericho:
+            Original vector-based retrieval.
+        """
+        if self.is_alfworld:
+            print("retrieve similar (method: jaccard-only)")
+            return self.retrieve_similar_with_jaccard_only(
+                game_history=game_history,
+                current_state=current_state,
+                current_summary=current_summary,
+                k=k,
+                r=r,
+                info=info,
+            )
+
+        print("retrieve similar (method: vector)")
 
         return self.retrieve_similar_with_vector(
             game_history=game_history,
@@ -702,7 +1152,7 @@ class CrossEpisodeMemory:
             current_summary=current_summary,
             k=k,
             r=r,
-            info=info
+            info=info,
         )
 
     # -------------------- Prompt management --------------------

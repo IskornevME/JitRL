@@ -1,0 +1,1089 @@
+Benchmark: alfworld, Game: library, Model: llama-3-instruct, Episode: 449, Task index: 89, Attempt index: 4, Seed for episode: 0
+Task: cool some potato and put it in microwave.
+Game file: /home/m.iskornev/.cache/alfworld/json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033228_194678/game.tw-pddl
+ALFWorld task_index=89, attempt_index=4, repeat=5
+Guiding prompt: Explore the environment and try to maximize your score.
+==========
+[STEP] 0
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "No progress has been made yet. The task requires cooling some potato and putting it in the microwave.",
+    "next_objective": "Cool the potato and put it in the microwave.",
+    "reasoning1": "To cool the potato, we need to find the potato first. We should start by exploring the environment and see if there's a potato in any of the cabinets or drawers.",
+    "option1": "go to cabinet 1",
+    "confidence1": 40,
+    "reasoning2": "Since the potato is likely to be in one of the cabinets or drawers, we should try to go to a few of them to see if we can find it. Going to cabinet 2 is a good next step.",
+    "option2": "go to cabinet 2",
+    "confidence2": 30,
+    "reasoning3": "If we can't find the potato in the cabinets or drawers, we should try to look at the fridge or the microwave to see if there's any information about the potato.",
+    "option3": "go to fridge 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 1
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have arrived at loc 11 and the cabinet 2 is closed. We need to open the cabinet 2 or explore other objects to make progress.",
+  "next_objective": "Open cabinet 2 or explore other objects",
+  "reasoning1": "Opening cabinet 2 could reveal objects that will help us cool the potato.",
+  "option1": "open cabinet 2",
+  "confidence1": 60,
+  "reasoning2": "Exploring other objects might reveal objects that can help us cool the potato or put it in the microwave.",
+  "option2": "go to microwave 1",
+  "confidence2": 20,
+  "reasoning3": "Examining cabinet 2 could provide more information about its contents.",
+  "option3": "examine cabinet 2",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] open cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 2
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You open the cabinet 2. The cabinet 2 is open. In it, you see a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have opened cabinet 2, but it doesn't contain any relevant objects. You need to find a potato and a microwave to put it in.",
+  "next_objective": "Find a potato and a microwave",
+  "reasoning1": "Since you have cabinet 2 open, you can now go to cabinet 1 to search for a potato.",
+  "option1": "go to cabinet 1",
+  "confidence1": 60,
+  "reasoning2": "Looking around the room can help you spot the microwave and other relevant objects.",
+  "option2": "look",
+  "confidence2": 20,
+  "reasoning3": "You need to go to the microwave to put the potato in it, and it's currently not in your inventory.",
+  "option3": "go to microwave 1",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 3
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are facing the cabinet 2. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have already opened cabinet 2, but we didn't find the potato or the microwave. We need to find a way to access the potato and the microwave.",
+  "next_objective": "Find the potato and the microwave.",
+  "reasoning1": "Examining the cabinet 2 might give us more information about what we can find inside.",
+  "option1": "examine cabinet 2",
+  "confidence1": 30,
+  "reasoning2": "Going to the microwave is a direct step towards putting the potato in it, but we need to find the potato first.",
+  "option2": "go to microwave 1",
+  "confidence2": 40,
+  "reasoning3": "Inventorying our current location might give us some clues about what we can do next.",
+  "option3": "inventory",
+  "confidence3": 30,
+  "best_action": 2
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 4
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have not found the potato or the microwave yet. We need to explore the environment to find them.",
+    "next_objective": "Find the potato and the microwave",
+    "reasoning1": "Looking around will help us find the potato and the microwave.",
+    "option1": "look",
+    "confidence1": 40,
+    "reasoning2": "Moving to cabinet 1 might help us find the potato.",
+    "option2": "go to cabinet 1",
+    "confidence2": 30,
+    "reasoning3": "We can move to the microwave to see if it is the goal location.",
+    "option3": "go to microwave 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 5
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are facing the cabinet 2. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have explored the cabinet 2 and found a vase. We need to find a potato and put it in the microwave.",
+    "next_objective": "Find a potato and the microwave",
+    "reasoning1": "We need to find a potato, which is likely in one of the cabinets or drawers.",
+    "option1": "go to cabinet 1",
+    "confidence1": 30,
+    "reasoning2": "The microwave is currently in our line of sight, so we can move towards it to put the potato inside.",
+    "option2": "go to microwave 1",
+    "confidence2": 40,
+    "reasoning3": "We can also try to examine the cabinet 2 again to see if we missed anything.",
+    "option3": "examine cabinet 2",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] examine cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 6
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: The cabinet 2 is open. In it, you see a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have opened the cabinet 2 but haven't found a potato or the microwave. We need to find the potato and the microwave to complete the task.",
+    "next_objective": "Find the potato and the microwave.",
+    "reasoning1": "We need to find the potato to cool it down.",
+    "option1": "go to microwave 1",
+    "confidence1": 60,
+    "reasoning2": "The microwave is likely where we will put the cooled potato.",
+    "option2": "inventory",
+    "confidence2": 20,
+    "reasoning3": "We might find something related to the potato or the microwave in the inventory.",
+    "option3": "look",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 7
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 17. The microwave 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have arrived at the microwave, but it is closed. We also have a cabinet with a vase in it, but we don't know if it has a potato. Our main goal is still to cool some potato and put it in the microwave.",
+    "next_objective": "Open the microwave to use it and find a way to cool the potato.",
+    "reasoning1": "We need to open the microwave to use it to cool the potato.",
+    "option1": "go to cabinet 2",
+    "confidence1": 10,
+    "reasoning2": "We can examine the microwave to see if it's working properly.",
+    "option2": "examine microwave 1",
+    "confidence2": 40,
+    "reasoning3": "We can go back to the cabinet to see if we can find a potato or a way to cool it.",
+    "option3": "go to cabinet 1",
+    "confidence3": 50,
+    "best_action": 2
+}
+[CHOSEN_ACTION] go to cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 8
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 13. On the cabinet 1, you see a plate 1, and a soapbottle 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You are in the middle of a room with various objects and appliances. You have not yet obtained a potato to cool. You have also not yet put the potato in the microwave.",
+    "next_objective": "Obtain a potato and put it in the microwave.",
+    "reasoning1": "To achieve this objective, we need to first find a potato.",
+    "option1": "go to cabinet 1",
+    "confidence1": 60,
+    "reasoning2": "The cabinet 1 has a plate and a soapbottle, but no potato. However, it's a good starting point to explore the area.",
+    "option2": "go to fridge 1",
+    "confidence2": 20,
+    "reasoning3": "The fridge is a common place to find perishable items like potatoes. It's worth exploring.",
+    "option3": "inventory",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 9
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have not yet found the potato and the microwave is closed. The current objective is to find a potato and open the microwave.",
+  "next_objective": "Find a potato and put it in the microwave.",
+  "reasoning1": "We need to find a potato to cool it down and put it in the microwave. Going to the fridge 1 is a good starting point as it is likely to have food items including potatoes.",
+  "option1": "go to fridge 1",
+  "confidence1": 60,
+  "reasoning2": "Looking around the current location might help us find a clue or a nearby object that can assist us in finding the potato or accessing the microwave.",
+  "option2": "look",
+  "confidence2": 20,
+  "reasoning3": "Going to the microwave 1 might be a good next step as it is directly related to the task goal. However, we need to be cautious as it is already mentioned that the microwave is closed.",
+  "option3": "go to microwave 1",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 10
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are facing the cabinet 1. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You are currently facing the cabinet 1 and have explored its contents. To proceed, you need to either find a way to cool some potato or put it in the microwave. You haven't found a potato yet, but you have access to various objects and locations.",
+    "next_objective": "Obtain a potato to cool and put it in the microwave.",
+    "reasoning1": "Going to the fridge 1 might allow you to find a potato, as it's a common place to store vegetables.",
+    "option1": "go to fridge 1",
+    "confidence1": 30,
+    "reasoning2": "Examining the cabinet 1 might reveal more details about the objects you see, potentially leading to a discovery about how to cool the potato.",
+    "option2": "examine cabinet 1",
+    "confidence2": 20,
+    "reasoning3": "Looking around the current location might give you a better view of what's nearby, possibly spotting a potato or a clue.",
+    "option3": "look",
+    "confidence3": 50,
+    "best_action": 3
+}
+[CHOSEN_ACTION] examine cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 11
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: On the cabinet 1, you see a plate 1, and a soapbottle 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We are in the middle of a room with several objects and cabinets. We have explored cabinet 2 and cabinet 1, but we have not found any potatoes or refrigeration equipment. Our task is to cool some potato and put it in the microwave.",
+    "next_objective": "Find the potato and the microwave",
+    "reasoning1": "We need to find the potato and the microwave to complete the task. We already explored cabinet 2 and cabinet 1, so we need to explore other cabinets and objects in the room.",
+    "option1": "go to cabinet 3",
+    "confidence1": 20,
+    "reasoning2": "We can explore other cabinets and objects in the room to find the potato and the microwave.",
+    "option2": "go to countertop 1",
+    "confidence2": 30,
+    "reasoning3": "We can examine the countertop to see if there are any objects that we can use to cool the potato.",
+    "option3": "inventory",
+    "confidence3": 50,
+    "best_action": 3
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 12
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have been exploring the room, examining cabinets and drawers, but have yet to find a potato. We need to find a potato and then put it in the microwave.",
+    "next_objective": "Find a potato",
+    "reasoning1": "Examine the cabinet where we found a vase, maybe there's a potato in a different compartment.",
+    "option1": "examine cabinet 2",
+    "confidence1": 30,
+    "reasoning2": "Go to the fridge where we might find a potato.",
+    "option2": "go to fridge 1",
+    "confidence2": 40,
+    "reasoning3": "Look around the room again, maybe we missed something.",
+    "option3": "look",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] go to fridge 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 13
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 30. The fridge 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fridge 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open fridge 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The task goal is to cool some potato and put it in the microwave. Currently, we are facing the fridge 1, which is closed. We need to get the potato from the fridge and put it in the microwave. We have been to cabinet 2 and cabinet 1, but didn't find any relevant objects.",
+  "next_objective": "Get the potato from the fridge and put it in the microwave",
+  "reasoning1": "The fridge is a potential source of the potato we need to cool.",
+  "option1": "open fridge 1",
+  "confidence1": 90,
+  "reasoning2": "Going to the cabinet 1 might give us a chance to find a plate or soap bottle that could be useful for the task, even though we don't know how yet.",
+  "option2": "go to cabinet 1",
+  "confidence2": 5,
+  "reasoning3": "Going to the microwave might be useful if we have the potato in our inventory, but that's not the case right now.",
+  "option3": "go to microwave 1",
+  "confidence3": 5,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 14
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 13. On the cabinet 1, you see a plate 1, and a soapbottle 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You are currently facing the cabinet 1, which has a plate 1 and a soapbottle 2 on it. You need to find a potato to cool down and put it in the microwave.",
+  "next_objective": "Find a potato to cool down",
+  "reasoning1": "You can start by examining the cabinet 1 to see if there's a potato or any other item that can help you achieve your goal.",
+  "option1": "examine cabinet 1",
+  "confidence1": 60,
+  "reasoning2": "If there's no potato in cabinet 1, you can try going to the fridge to see if there's a potato inside.",
+  "option2": "go to fridge 1",
+  "confidence2": 20,
+  "reasoning3": "Alternatively, you can try going to the cabinet 2 or cabinet 3 to see if there's a potato in either of them.",
+  "option3": "go to cabinet 3",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 15
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: On the cabinet 1, you see a plate 1, and a soapbottle 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The current objective is to cool some potato and put it in the microwave. We have not found the potato yet and are still exploring the environment. The main progress made so far has been examining cabinets and moving around the room.",
+    "next_objective": "Find the potato and put it in the microwave.",
+    "reasoning1": "Looking around the current location may reveal more information about the potato's location.",
+    "option1": "look",
+    "confidence1": 60,
+    "reasoning2": "Moving to a different location, such as the fridge, may increase the chances of finding the potato.",
+    "option2": "go to fridge 1",
+    "confidence2": 30,
+    "reasoning3": "Examine the cabinet 1 more closely, as it is the current location, and might contain some useful items.",
+    "option3": "examine cabinet 1",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 16
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are facing the cabinet 1. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have been exploring the room, examining cabinets, and looking around. We have not yet found a potato or used the microwave.",
+    "next_objective": "Find a potato and put it in the microwave.",
+    "reasoning1": "Examine the cabinet 1 to see if we can find a potato or any other relevant items.",
+    "option1": "examine cabinet 1",
+    "confidence1": 80,
+    "reasoning2": "Go to the fridge 1 to check if we can find a potato there.",
+    "option2": "go to fridge 1",
+    "confidence2": 15,
+    "reasoning3": "Take a closer look around the room to see if we missed anything.",
+    "option3": "look",
+    "confidence3": 5,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 17
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: On the cabinet 1, you see a plate 1, and a soapbottle 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have been examining cabinets and moving around the room. However, we still need to cool some potato and put it in the microwave. We haven't found a potato or the microwave yet.",
+  "next_objective": "Find the potato and the microwave",
+  "reasoning1": "Looking around the room might help us find the potato and the microwave.",
+  "option1": "look",
+  "confidence1": 30,
+  "reasoning2": "Moving to the microwave might help us put the potato in it once we find it.",
+  "option2": "go to microwave 1",
+  "confidence2": 40,
+  "reasoning3": "Examining the cabinet 1 again might help us find the potato or the microwave.",
+  "option3": "examine cabinet 1",
+  "confidence3": 30,
+  "best_action": 2
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 18
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are facing the cabinet 1. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have been examining the cabinet 1 and surrounding area, but we have not made any progress toward cooling some potato and putting it in the microwave. The current objective is to find a way to cool the potato and then place it in the microwave.",
+  "next_objective": "Find a way to cool the potato",
+  "reasoning1": "We have not yet interacted with the fridge, which could potentially hold the potato we need to cool.",
+  "option1": "go to fridge 1",
+  "confidence1": 30,
+  "reasoning2": "Examining the cabinet 1 again might give us more information about the surrounding area and what we need to do next.",
+  "option2": "examine cabinet 1",
+  "confidence2": 40,
+  "reasoning3": "Looking at the area again might help us see something we missed before.",
+  "option3": "look",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 19
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: On the cabinet 1, you see a plate 1, and a soapbottle 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have not yet achieved any significant progress towards the task goal. We have been examining the cabinet 1 and its contents, but we have not yet obtained a potato or moved towards the microwave. Our next objective should be to acquire a potato.",
+    "next_objective": "Acquire a potato to cool and put in the microwave.",
+    "reasoning1": "Examine cabinet 1 to see if we can find a potato or other useful items.",
+    "option1": "examine cabinet 1",
+    "confidence1": 50,
+    "reasoning2": "Since we are currently facing cabinet 1, going to it does not seem to be useful. However, going to cabinet 2 or cabinet 3 might lead us to find a potato or other useful items.",
+    "option2": "go to cabinet 2",
+    "confidence2": 20,
+    "reasoning3": "Inventory to see if we have any items that could be used to acquire a potato.",
+    "option3": "inventory",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 20
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 11. The cabinet 2 is open. In it, you see a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You are currently facing the cabinet 2, which is open, and inside it, you see a vase 2. The task goal is to cool some potato and put it in the microwave. You have not yet obtained a potato or the microwave.",
+  "next_objective": "Obtain a potato and get to the microwave.",
+  "reasoning1": "We need to find a potato, and the most straightforward way to do this is to look for one in the nearby cabinets or counters.",
+  "option1": "look",
+  "confidence1": 60,
+  "reasoning2": "Since we are currently near the cabinet 2, we can try to go to the cabinet 1, which might contain a potato.",
+  "option2": "go to cabinet 1",
+  "confidence2": 20,
+  "reasoning3": "Examining the cabinet 2 might reveal a hidden compartment or an object that can help us in our task.",
+  "option3": "examine cabinet 2",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 21
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are facing the cabinet 2. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have been exploring the environment, examining cabinets, and navigating to different locations. However, you still need to find a potato to cool and put it in the microwave. You also need to acquire a potato.",
+    "next_objective": "Find a potato and put it in the microwave.",
+    "reasoning1": "Examining the cabinet 2 again might reveal a hidden item or a clue about the location of the potato.",
+    "option1": "examine cabinet 2",
+    "confidence1": 20,
+    "reasoning2": "Going to the fridge 1 might be a good place to look for a potato, as it is a common location for perishable items.",
+    "option2": "go to fridge 1",
+    "confidence2": 40,
+    "reasoning3": "Looking around the current location might help you spot a potato or a clue about its location.",
+    "option3": "look",
+    "confidence3": 40,
+    "best_action": 3
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 22
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are facing the cabinet 2. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We've explored cabinets 1 and 2, but we need to focus on finding a potato to cool and then put it in the microwave. Currently, we are facing cabinet 2 with no next object in sight. We need to consider actions that will help us reach our goal more efficiently.",
+    "next_objective": "Locate a potato and a microwave to achieve the task goal.",
+    "reasoning1": "Looking at cabinet 2 again might give us more information or a new object to examine.",
+    "option1": "look",
+    "confidence1": 40,
+    "reasoning2": "Going to cabinet 1 might yield more objects to examine or use, potentially including a potato.",
+    "option2": "go to cabinet 1",
+    "confidence2": 30,
+    "reasoning3": "Examining cabinet 2 is a good option since we're already facing it, and it might provide more information about what's inside.",
+    "option3": "examine cabinet 2",
+    "confidence3": 30,
+    "best_action": 3
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 23
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are facing the cabinet 2. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You are currently facing the cabinet 2, but you haven't achieved your goal of cooling some potato and putting it in the microwave. You need to find a way to access the potato and the microwave.",
+  "next_objective": "Find the potato and the microwave.",
+  "reasoning1": "You need to find the potato to cool it, and the microwave to put it in.",
+  "option1": "go to cabinet 1",
+  "confidence1": 40,
+  "reasoning2": "The cabinet 1 might have the potato, and it's a good starting point to search for it.",
+  "option2": "inventory",
+  "confidence2": 20,
+  "reasoning3": "You might have missed something important in your current location, so it's a good idea to check what you have with you.",
+  "option3": "go to microwave 1",
+  "confidence3": 40,
+  "best_action": 1
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 24
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The environment has been explored, and several cabinets have been examined. However, the task goal of cooling a potato and putting it in the microwave remains incomplete.",
+  "next_objective": "Locate the potato and the microwave to progress toward the task goal.",
+  "reasoning1": "The current location is facing cabinet 1, which contains a plate and a soapbottle. However, the goal is to cool a potato and put it in the microwave. We need to find the potato and the microwave to proceed.",
+  "option1": "go to fridge 1",
+  "confidence1": 30,
+  "reasoning2": "Going to the fridge 1 could potentially lead to finding the potato, as it is a common place to store food items. This action is a reasonable step toward locating the potato.",
+  "option2": "go to microwave 1",
+  "confidence2": 40,
+  "reasoning3": "The microwave is the target location for putting the potato, so going there is a logical next step. We need to confirm the microwave's location and its status.",
+  "option3": "look",
+  "confidence3": 30,
+  "best_action": 2
+}
+[CHOSEN_ACTION] go to microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 25
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 17. The microwave 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We've explored several locations and cabinets but haven't directly addressed the task goal. We have a microwave in our vicinity but it's closed. We also have a cabinet 1 and cabinet 2 with items inside. The goal remains to cool some potato and put it in the microwave.",
+    "next_objective": "Open the microwave to put the potato in it.",
+    "reasoning1": "Examine the microwave 1 to see if there are any obstacles or items inside that need to be addressed before opening it.",
+    "option1": "examine microwave 1",
+    "confidence1": 60,
+    "reasoning2": "Going to cabinet 1 might provide us with a potato to cool and put in the microwave.",
+    "option2": "go to cabinet 1",
+    "confidence2": 20,
+    "reasoning3": "Going to cabinet 2 might also provide us with a potato, but we should prioritize cabinet 1 based on our previous exploration.",
+    "option3": "go to cabinet 2",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 26
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 13. On the cabinet 1, you see a plate 1, and a soapbottle 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have been to various locations, examined cabinets, and checked for items. However, we still need to find a potato to cool and put it in the microwave.",
+  "next_objective": "Find a potato to cool and put it in the microwave.",
+  "reasoning1": "The microwave is already known to be located at loc 17, but we need to bring a potato to it. Finding a potato in a cabinet or drawer could be a good starting point.",
+  "option1": "go to cabinet 2",
+  "confidence1": 30,
+  "reasoning2": "We have already seen that cabinet 1 does not contain a potato. Checking other cabinets might give us the desired result.",
+  "option2": "go to cabinet 3",
+  "confidence2": 20,
+  "reasoning3": "Although we do not know what is in cabinet 3, it is a possibility that a potato might be stored there.",
+  "option3": "inventory",
+  "confidence3": 50,
+  "best_action": 3
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 27
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have been able to go back and forth between the cabinet 1 and the cabinet 2. You have also been able to look at the cabinet 1 and the cabinet 2. However, you still need to find a potato to cool and put it in the microwave.",
+    "next_objective": "Find a potato and go to the microwave.",
+    "reasoning1": "Examine cabinet 1 to see if you can find a potato or any other relevant object.",
+    "option1": "examine cabinet 1",
+    "confidence1": 60,
+    "reasoning2": "Go to cabinet 2 to see if you can find a potato or any other relevant object.",
+    "option2": "go to cabinet 2",
+    "confidence2": 20,
+    "reasoning3": "Inventory your current surroundings to see if you can find a potato or any other relevant object.",
+    "option3": "inventory",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 28
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have explored the environment, visited multiple locations, and examined cabinets. However, we still need to find a potato to cool and put it in the microwave. We also need to access the fridge to possibly find a potato.",
+    "next_objective": "Find a potato and put it in the microwave",
+    "reasoning1": "Examine cabinet 1 again to see if we missed any objects",
+    "option1": "examine cabinet 1",
+    "confidence1": 40,
+    "reasoning2": "Go to the fridge to check if we can find a potato",
+    "option2": "go to fridge 1",
+    "confidence2": 30,
+    "reasoning3": "Inventory our current location to see if we missed any objects",
+    "option3": "inventory",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 29
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have explored the environment, examined cabinet 1, and taken inventory but haven't made significant progress toward the goal. The main objective remains to cool some potato and put it in the microwave.",
+    "next_objective": "Get the potato from the fridge to cool it down and then put it in the microwave.",
+    "reasoning1": "To achieve this objective, we need to retrieve the potato from the fridge and then find a way to cool it down.",
+    "option1": "go to fridge 1",
+    "confidence1": 80,
+    "reasoning2": "Examining cabinet 1 won't help us directly, but it might be useful if we find something there that we can use to cool the potato.",
+    "option2": "examine cabinet 1",
+    "confidence2": 10,
+    "reasoning3": "Inventorying the current location won't provide any useful information for this task.",
+    "option3": "inventory",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to fridge 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 30
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 30. The fridge 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fridge 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open fridge 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The current state is at the fridge 1, which is closed. The goal is to cool some potato and put it in the microwave. The last action was to arrive at the fridge 1, but it's closed. The cabinet 1 and cabinet 2 have been examined, but no potato was found. The inventory has been checked, but no potato was found.",
+    "next_objective": "Open the fridge 1 to find the potato and then go to the microwave to put it in.",
+    "reasoning1": "The fridge 1 is the location where the potato is likely to be found.",
+    "option1": "open fridge 1",
+    "confidence1": 40,
+    "reasoning2": "Going to the cabinet 1 or cabinet 2 might reveal a potato, but it's not the most direct action.",
+    "option2": "go to cabinet 1",
+    "confidence2": 30,
+    "reasoning3": "Going to the microwave 1 might be a good idea after finding the potato, but it's not the current priority.",
+    "option3": "go to microwave 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] open fridge 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 31
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You open the fridge 1. The fridge 1 is open. In it, you see a bowl 1, a cup 1, a lettuce 1, a plate 2, and a tomato 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['close fridge 1', 'examine fridge 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 1 from fridge 1', 'take cup 1 from fridge 1', 'take lettuce 1 from fridge 1', 'take plate 2 from fridge 1', 'take tomato 1 from fridge 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The task is to cool some potato and put it in the microwave. The fridge has been opened, but no potato is seen. Other items are present in the fridge.",
+    "next_objective": "Find the potato and then put it in the microwave.",
+    "reasoning1": "To find the potato, we need to check other locations where it might be.",
+    "option1": "go to cabinet 1",
+    "confidence1": 40,
+    "reasoning2": "We should also check the microwave itself to see if the potato is already there.",
+    "option2": "go to microwave 1",
+    "confidence2": 30,
+    "reasoning3": "Since the task involves cooling the potato, we might need to use an appliance like the coffeemachine or stoveburner.",
+    "option3": "go to coffeemachine 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 32
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 17. The microwave 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have been to several locations in the house, including the fridge and the microwave, but have not yet found or cooled a potato. The current task is to cool some potato and put it in the microwave.",
+    "next_objective": "Find and cool a potato",
+    "reasoning1": "To complete the task, you need to find a potato, which is likely in one of the cabinets or drawers.",
+    "option1": "go to cabinet 1",
+    "confidence1": 40,
+    "reasoning2": "If you find a potato in cabinet 1, you can then cool it and put it in the microwave.",
+    "option2": "go to cabinet 2",
+    "confidence2": 30,
+    "reasoning3": "If you don't find a potato in cabinet 1 or 2, you may need to search other locations, such as the fridge or drawers.",
+    "option3": "go to fridge 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 33
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 13. On the cabinet 1, you see a plate 1, and a soapbottle 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have arrived at loc 13 and seen a cabinet 1 with a plate 1 and a soapbottle 2. You also went to the fridge 1 and saw some items inside. However, the main goal of cooling some potato and putting it in the microwave remains unachieved.",
+    "next_objective": "To achieve the task goal, you need to find the potato and put it in the microwave.",
+    "reasoning1": "The potato is likely to be in the fridge 1 or cabinet 1. Examining the cabinet 1 can help you find the potato.",
+    "option1": "examine cabinet 1",
+    "confidence1": 60,
+    "reasoning2": "The potato could also be in cabinet 2. Going to cabinet 2 can help you find the potato.",
+    "option2": "go to cabinet 2",
+    "confidence2": 20,
+    "reasoning3": "Inventorying your current items can also help you determine if you have any items that can help you achieve the task goal.",
+    "option3": "inventory",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 34
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take plate 1 from cabinet 1', 'take soapbottle 2 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have explored various locations, but haven't found the potato or taken any items. The current goal is to cool some potato and put it in the microwave.",
+    "next_objective": "Locate the potato and move it to the microwave.",
+    "reasoning1": "The fridge contains a tomato and a lettuce, which might be related to the potato, so examining the fridge might help.",
+    "option1": "examine fridge 1",
+    "confidence1": 60,
+    "reasoning2": "The cabinet 1 has a plate and a soapbottle, but the potato is not there. It might be on a different cabinet or location, so trying another cabinet could be helpful.",
+    "option2": "go to cabinet 2",
+    "confidence2": 20,
+    "reasoning3": "The microwave is the target location, so going there directly could be a good approach.",
+    "option3": "go to microwave 1",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 35
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 11. The cabinet 2 is open. In it, you see a vase 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have explored the environment, but you still need to find a potato to cool and put it in the microwave. You also need to open the microwave to place the potato inside.",
+  "next_objective": "Find a potato and put it in the microwave.",
+  "reasoning1": "The goal is to cool some potato and put it in the microwave. The current location is cabinet 2, but it only contains a vase. We need to find a potato and the microwave.",
+  "option1": "go to fridge 1",
+  "confidence1": 60,
+  "reasoning2": "The fridge is a common place to store food, including potatoes. By going to the fridge, we may be able to find a potato to cool and put in the microwave.",
+  "option2": "inventory",
+  "confidence2": 10,
+  "reasoning3": "Although we are not carrying anything, it's still worth checking our inventory to see if we have any items that could help us progress towards the goal.",
+  "option3": "look",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 36
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You are not carrying anything.
+----------
+[INV] 
+[VALID_ACTIONS] ['close cabinet 2', 'examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take vase 2 from cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The fridge 1 has been opened, but the potato is not yet cooled. The cabinets 1 and 2 have been examined, but the potato is not in them. The microwave 1 has been visited, but the potato is not in it. The current objective is to find the potato and cool it.",
+    "next_objective": "Find the potato and cool it",
+    "reasoning1": "This action will help locate the potato and possibly find a way to cool it.",
+    "option1": "go to fridge 1",
+    "confidence1": 30,
+    "reasoning2": "The potato was previously seen in the fridge, so it might still be there. This action could bring us back to the fridge.",
+    "option2": "go to fridge 1",
+    "confidence2": 25,
+    "reasoning3": "The current location is cabinet 2, which has not been thoroughly examined. This action could reveal something useful.",
+    "option3": "examine cabinet 2",
+    "confidence3": 45,
+    "best_action": 3
+}
+[CHOSEN_ACTION] close cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 37
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You close the cabinet 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The current progress is that the agent has explored the environment, visited various locations, and opened the fridge. However, the main task of cooling some potato and putting it in the microwave remains unachieved.",
+  "next_objective": "Get the potato from the fridge and put it in the microwave to cool it down.",
+  "reasoning1": "The next step is to retrieve the potato from the fridge, which is the primary objective.",
+  "option1": "go to fridge 1",
+  "confidence1": 80,
+  "reasoning2": "Examining cabinet 2 might provide more information about the environment, potentially leading to finding the potato.",
+  "option2": "examine cabinet 2",
+  "confidence2": 10,
+  "reasoning3": "Looking around the current location might provide more information about the environment and the potato's location.",
+  "option3": "look",
+  "confidence3": 10,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to fridge 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 38
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: You arrive at loc 30. The fridge 1 is open. In it, you see a bowl 1, a cup 1, a lettuce 1, a plate 2, and a tomato 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['close fridge 1', 'examine fridge 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 1 from fridge 1', 'take cup 1 from fridge 1', 'take lettuce 1 from fridge 1', 'take plate 2 from fridge 1', 'take tomato 1 from fridge 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have reached the fridge 1 and it's open. You see various items inside, but you don't have any of them in your inventory. You still need to cool some potato and put it in the microwave.",
+  "next_objective": "Retrieve a potato from the fridge 1 or any other location.",
+  "reasoning1": "This action helps complete the task by allowing us to examine the fridge 1 and possibly find a potato or other relevant items.",
+  "option1": "examine fridge 1",
+  "confidence1": 40,
+  "reasoning2": "This action allows us to retrieve a potato from the fridge 1, which is necessary for the task.",
+  "option2": "take bowl 1 from fridge 1",
+  "confidence2": 20,
+  "reasoning3": "This action is not directly relevant to the task, but it's an option that could lead to finding a potato or other items.",
+  "option3": "inventory",
+  "confidence3": 40,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine fridge 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 39
+----------
+[OBS] Task: cool some potato and put it in microwave.
+Observation: The fridge 1 is open. In it, you see a bowl 1, a cup 1, a lettuce 1, a plate 2, and a tomato 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['close fridge 1', 'examine fridge 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 1 from fridge 1', 'take cup 1 from fridge 1', 'take lettuce 1 from fridge 1', 'take plate 2 from fridge 1', 'take tomato 1 from fridge 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have already arrived at the fridge 1, but we haven't yet retrieved the potato. We need to take the potato from the fridge and then put it in the microwave.",
+  "next_objective": "Take the potato from the fridge and put it in the microwave",
+  "reasoning1": "Taking the tomato from the fridge is a step towards getting a potato, as it's in the same fridge. However, we should be more specific about which item we want to take, like the lettuce.",
+  "option1": "take lettuce 1 from fridge 1",
+  "confidence1": 60,
+  "reasoning2": "Examining the fridge again might reveal something we missed, but it's unlikely to provide any new information at this point.",
+  "option2": "examine fridge 1",
+  "confidence2": 20,
+  "reasoning3": "Going to cabinet 1 or cabinet 2 might provide us with a potato, but we don't know what's in them, and it's not the most direct approach.",
+  "option3": "go to cabinet 1",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] take lettuce 1 from fridge 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+
+Episode finished at step 39. Final score: 0.0

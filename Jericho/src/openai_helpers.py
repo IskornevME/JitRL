@@ -13,9 +13,13 @@ encoding = tiktoken.get_encoding("cl100k_base")
 
 def chat_completion_with_retries(model: str, sys_prompt: str, prompt: str, max_retries: int = 5, retry_interval_sec: int = 20, top_logprobs=0, response_format=None, **kwargs) -> Mapping:
 
-    api_key = os.getenv("OPENAI_API_KEY")
-    client = OpenAI(api_key=api_key,
-                    base_url="https://openrouter.ai/api/v1")
+    api_key = os.getenv("OPENAI_API_KEY", "dummy")
+    base_url = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+
+    client = OpenAI(
+        api_key=api_key,
+        base_url=base_url,
+    )
 
     for n_attempts_remaining in range(max_retries, 0, -1):
         try:
@@ -73,8 +77,13 @@ def claude_completion_with_retries(model: str, sys_prompt: str, prompt: str, max
     Returns:
         str: Response text content, or empty string if failed
     """
-    api_key = os.getenv("OPENAI_API_KEY")
-    client = OpenAI(api_key=api_key, base_url="https://openrouter.ai/api/v1")
+    api_key = os.getenv("OPENAI_API_KEY", "dummy")
+    base_url = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+
+    client = OpenAI(
+        api_key=api_key,
+        base_url=base_url,
+    )
 
     for n_attempts_remaining in range(max_retries, 0, -1):
         try:

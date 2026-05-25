@@ -1,3 +1,4 @@
+import re
 import json
 from .openai_helpers import chat_completion_with_retries, claude_completion_with_retries
 
@@ -227,7 +228,183 @@ Output only the numerical score (e.g., 0.65):"""
         return 0.0
 
 
-def evaluate_step_scores_with_llm(game_history, state, final_score, success, llm_model="google/gemini-2.5-flash-preview-09-2025", temperature=0.8):
+def _safe_text(value) -> str:
+    if value is None:
+        return ""
+    return str(value).strip()
+
+
+def _extract_task_desc_from_state(state: str) -> str:
+    """
+    Extract task description from task-conditioned ALFWorld state:
+
+        Task: ...
+        Observation: ...
+
+    Returns empty string if task is not found.
+    """
+    state = _safe_text(state)
+
+    for line in state.splitlines():
+        stripped = line.strip()
+        if stripped.lower().startswith("task:"):
+            return stripped.split(":", 1)[1].strip()
+
+    return ""
+
+
+def _extract_task_desc_from_history(game_history, final_state: str = "") -> str:
+    """
+    Prefer task description from the first state, then scan all states,
+    then final_state.
+    """
+    for entry in game_history or []:
+        task_desc = _extract_task_desc_from_state(entry.get("state", ""))
+        if task_desc:
+            return task_desc
+
+    return _extract_task_desc_from_state(final_state)
+
+
+
+def _is_llama2_7b_chat_model(model_name: str) -> bool:
+    """
+    Detect the short-context Llama-2-7B chat model.
+
+    This is intentionally conservative: compact trajectory evaluation is used
+    only for this model family, so longer-context models keep the full prompt.
+    """
+    name = _safe_text(model_name).lower()
+    compact_name = name.replace("_", "-").replace("/", "-")
+    return (
+        "llama-2" in compact_name
+        and "7b" in compact_name
+        and "chat" in compact_name
+    )
+
+
+def _split_task_and_observation_from_state(state: str) -> tuple[str, str]:
+    """
+    Parse task-conditioned state:
+
+        Task: ...
+        Observation: ...
+
+    Returns:
+        task_desc, observation
+    """
+    state = _safe_text(state)
+    task_desc = ""
+    obs_lines = []
+
+    for line in state.splitlines():
+        stripped = line.strip()
+        lower = stripped.lower()
+
+        if lower.startswith("task:"):
+            task_desc = stripped.split(":", 1)[1].strip()
+            continue
+
+        if lower.startswith("observation:"):
+            obs_part = stripped.split(":", 1)[1].strip()
+            if obs_part:
+                obs_lines.append(obs_part)
+            continue
+
+        if stripped:
+            obs_lines.append(stripped)
+
+    return task_desc, "\n".join(obs_lines).strip()
+
+
+def _compact_observation_for_llama2(state: str, max_chars: int = 180) -> str:
+    """
+    Short deterministic observation string for Llama-2-7B step evaluation.
+
+    We keep all steps/actions, but avoid repeating long task-conditioned states
+    40 times. This is only used in compact Llama-2-7B evaluation mode.
+    """
+    _, obs = _split_task_and_observation_from_state(state)
+
+    if not obs:
+        obs = _safe_text(state)
+
+    # Remove common ALFWorld/TextWorld banner noise.
+    obs = obs.replace("-= Welcome to TextWorld, ALFRED! =-", " ")
+    obs = re.sub(r"\s+", " ", obs).strip()
+
+    if len(obs) > max_chars:
+        obs = obs[:max_chars].rstrip() + "..."
+
+    return obs
+
+
+def _format_step_for_reward_eval_llama2(step_idx: int, entry: dict) -> str:
+    """
+    One-line per-step format for Llama-2-7B.
+
+    Keeps every action and a compact observation, but avoids full state repetition.
+    """
+    state = _safe_text(entry.get("state", ""))
+    action = _safe_text(entry.get("action", ""))
+    reward = entry.get("reward", 0)
+    score = entry.get("score", 0)
+
+    obs = _compact_observation_for_llama2(state)
+
+    return (
+        f"{step_idx}: "
+        f"obs={obs}; "
+        f"action={action}; "
+        f"reward={reward}; "
+        f"score={score}"
+    )
+
+
+def _clamp_score(value, score_min: float, score_max: float) -> float:
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        value = 0.0
+
+    return max(score_min, min(score_max, value))
+
+
+def _format_required_score_indices(num_steps: int) -> str:
+    return ", ".join(str(i) for i in range(num_steps))
+
+
+def _format_step_for_reward_eval(step_idx: int, entry: dict) -> str:
+    """
+    Compact, stable formatting for step-wise reward evaluation.
+    """
+    lines = [f"Step {step_idx}:"]
+
+    state = _safe_text(entry.get("state", ""))
+    action = _safe_text(entry.get("action", ""))
+    reward = entry.get("reward", 0)
+    score = entry.get("score", 0)
+
+    lines.append(f"State: {state}")
+    if action:
+        lines.append(f"Action: {action}")
+
+    lines.append(f"Env reward: {reward}")
+    lines.append(f"Cumulative score: {score}")
+
+    return "\n".join(lines)
+
+
+def evaluate_step_scores_with_llm(
+    game_history,
+    state,
+    final_score,
+    success,
+    llm_model="google/gemini-2.5-flash-preview-09-2025",
+    temperature=0.8,
+    benchmark="jericho",
+    max_tokens=768,
+):
     """
     Use LLM to assign scores for each step in the trajectory.
 
@@ -242,94 +419,226 @@ def evaluate_step_scores_with_llm(game_history, state, final_score, success, llm
         list: Score list for each step
     """
     if not game_history:
-        return []
+        return [], []
 
-    trajectory_text = ""
-    for i, entry in enumerate(game_history):
-        trajectory_text += f"Step {i}:\n"
-        trajectory_text += f"State: {entry.get('state', '')}\n"
-        if entry.get('action'):
-            trajectory_text += f"Action: {entry.get('action')}\n"
-        score = entry.get('score', 0)
-        reward = entry.get('reward', 0)
-        trajectory_text += f"Reward: {reward}\n"
-        trajectory_text += "\n"
-    trajectory_text += f"Step: {len(game_history)}:\nState: {state}\n"
-    sys_prompt = """You are scoring game actions to build training data for future gameplay.
+    benchmark = benchmark or "jericho"
+    is_alfworld = benchmark == "alfworld"
 
-PURPOSE: Rate each action based on its overall impact - positive scores for actions worth repeating, negative for actions to avoid.
+    use_llama2_compact_eval = (
+        is_alfworld
+        and _is_llama2_7b_chat_model(llm_model)
+    )
 
-SCORING RULES:
-- Positive: Action led to progress or useful discoveries
-- Negative: Action wasted time, caused loops, or had no benefit
-- Magnitude: Match the game's typical reward scale (calibrate based on rewards shown in trajectory)
-- Evaluation: Judge by full consequence chain, not just immediate result
+    if is_alfworld:
+        score_min = -3
+        score_max = 3
+    else:
+        score_min = -10
+        score_max = 10
 
-ANALYSIS: For each action, explain what happened and why future players should repeat or avoid it.
-"""
+    task_desc = _extract_task_desc_from_history(game_history, final_state=state)
 
-    user_prompt = f"""Score each action in this game session.
+    if use_llama2_compact_eval:
+        trajectory_text = "\n".join(
+            _format_step_for_reward_eval_llama2(i, entry)
+            for i, entry in enumerate(game_history)
+        )
+        final_observation = _compact_observation_for_llama2(state)
+    else:
+        trajectory_text = ""
+        for i, entry in enumerate(game_history):
+            trajectory_text += _format_step_for_reward_eval(i, entry)
+            trajectory_text += "\n\n"
 
-Final Result: {"SUCCESS" if success else "FAILURE"}, Final Score: {final_score}
+        trajectory_text += f"Final State:\n{_safe_text(state)}\n"
+        final_observation = _safe_text(state)
 
-Trajectory:
-{trajectory_text}
+    task_block = f"\nTask Goal:\n{task_desc}\n" if task_desc else ""
 
-JSON FORMAT:
-{{
-  "step_analysis": [
+    if use_llama2_compact_eval:
+        sys_prompt = f"""You are scoring ALFWorld household-task actions.
+
+    Assign a step-wise score to each executed action so that future retrieval can identify actions worth repeating in similar task states.
+    Scores must be in [{score_min}, {score_max}].
+    If the final result is FAILURE, still give positive scores to actions that were locally useful, but penalize actions that caused the failure or wasted the budget.
+
+    Scoring:
+    +3 = directly completed or almost completed an important subgoal.
+    +2 = clearly useful progress.
+    +1 = mildly useful.
+    0 = neutral or unclear.
+    -1 = weakly wasteful.
+    -2 = clearly wasteful or repeated failure.
+    -3 = strongly harmful.
+
+    Return only valid JSON. Keep output short.
+    """
+
+        required_indices = _format_required_score_indices(len(game_history))
+
+        user_prompt = f"""Benchmark: {benchmark}
+    Final Result: {"SUCCESS" if success else "FAILURE"}
+    Final Score: {final_score}
+    Task Goal: {task_desc}
+
+    Trajectory with {len(game_history)} executed actions:
+    {trajectory_text}
+
+    Final observation:
+    {final_observation}
+
+    Return only one valid JSON object with this structure:
     {{
-      "step": 0,
-      "action": "exact action taken",
-      "detailed_reasoning": "What happened after this action and its consequences? Why should this be repeated or avoided? (80+ words)",
-      "score": 5,
-}}
-  ],
-  "overall_assessment": "Key lessons: what worked and what didn't"
-}}
+    "scores": [...],
+    "overall_assessment": "short reason"
+    }}
 
-Provide complete JSON response:"""
+    Critical rules for "scores":
+    - "scores" MUST contain exactly {len(game_history)} numbers.
+    - Required score indices are: {required_indices}
+    - scores[0] scores step 0, scores[1] scores step 1, and so on.
+    - The last required score is scores[{len(game_history) - 1}].
+    - Each score must be a real evaluation, not a copied placeholder.
+    - Each score must be between {score_min} and {score_max}.
+    - Do not include per-step explanations.
+    """
 
-    response_format = {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": "step_analysis_scores",
-                    "strict": True,
-                    "schema": {
-                        "type": "object",
-                        "properties": {
-                            "step_analysis": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "step": {"type": "integer"},
-                                        "action": {"type": "string"},
-                                        "detailed_reasoning": {"type": "string"},
-                                        "score": {
-                                            "type": "number",
-                                            "minimum": -10,
-                                            "maximum": 10
-                                        },
-                                    },
-                                    "required": ["step", "action", "detailed_reasoning", "score"],
-                                    "additionalProperties": False
-                                }
+        response_format = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "compact_step_scores",
+                "strict": True,
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "scores": {
+                            "type": "array",
+                            "minItems": len(game_history),
+                            "maxItems": len(game_history),
+                            "items": {
+                                "type": "number",
+                                "minimum": score_min,
+                                "maximum": score_max,
                             },
-                            "overall_assessment": {"type": "string"}
                         },
-                        "required": ["step_analysis", "overall_assessment"],
-                        "additionalProperties": False
-                    }
-                }
-            }
+                        "overall_assessment": {"type": "string"},
+                    },
+                    "required": ["scores", "overall_assessment"],
+                    "additionalProperties": False,
+                },
+            },
+        }
+
+        # Compact output: 40 numbers + short assessment fits easily.
+        max_tokens = min(max_tokens, 256)
+    else:
+        if is_alfworld:
+            sys_prompt = f"""You are scoring actions from an ALFWorld text-only household task trajectory.
+
+    PURPOSE:
+    Assign a step-wise score to each executed action so that future retrieval can identify actions worth repeating in similar task states.
+
+    ALFWorld CONTEXT:
+    - The agent receives a household task goal, text observations, and admissible text commands.
+    - The environment usually provides sparse feedback: most intermediate rewards can be 0, and success is often visible only at the end.
+    - Therefore, judge each action by its contribution to the final task outcome, not only by immediate reward.
+
+    SCORING RULES:
+    - Strong positive score: the action directly advanced the household task goal, such as finding a required object, taking it, opening a needed container, heating/cooling/cleaning an object, moving toward the target receptacle, or placing the object correctly.
+    - Mild positive score: the action gathered useful information or positioned the agent closer to task completion.
+    - Near zero: harmless but not clearly useful actions.
+    - Negative score: irrelevant actions, repeated failed actions, loops, moving away from the task, manipulating unrelated objects, or wasting steps.
+    - If the final result is FAILURE, still give positive scores to actions that were locally useful, but penalize actions that caused the failure or wasted the budget.
+    - Scores must be in [{score_min}, {score_max}].
+    - Return exactly one analysis item for each executed action step.
+    - The "action" field must copy the exact action from the trajectory.
+
+    ANALYSIS: For each action, briefly explain whether it helped complete the specific household task goal.
+    """
+        else:
+            sys_prompt = """You are scoring game actions to build training data for future gameplay.
+
+    PURPOSE: Rate each action based on its overall impact - positive scores for actions worth repeating, negative for actions to avoid.
+
+    SCORING RULES:
+    - Positive: Action led to progress or useful discoveries
+    - Negative: Action wasted time, caused loops, or had no benefit
+    - Magnitude: Match the game's typical reward scale
+    - Evaluation: Judge by full consequence chain, not just immediate result
+
+    ANALYSIS: For each action, explain what happened and why future players should repeat or avoid it.
+    """
+
+        user_prompt = f"""Score each executed action in this session.
+
+    Benchmark: {benchmark}
+    Final Result: {"SUCCESS" if success else "FAILURE"}
+    Final Score: {final_score}
+    {task_block}
+    Trajectory:
+    {trajectory_text}
+
+    JSON FORMAT:
+    {{
+    "step_analysis": [
+        {{
+        "step": 0,
+        "action": "exact action taken",
+        "detailed_reasoning": "Briefly explain if this action helped or wasted a step.",
+        "score": 0
+        }}
+    ],
+    "overall_assessment": "Key lessons: what worked and what didn't"
+    }}
+
+    IMPORTANT:
+    - Include exactly {len(game_history)} items in "step_analysis": one for each executed action step from 0 to {len(game_history) - 1}.
+    - Use the exact step numbers from the trajectory.
+    - Copy the exact action text from the corresponding step.
+    - Do not score the final state because it has no action.
+
+    Provide complete JSON response:"""
+
+        response_format = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "step_analysis_scores",
+                "strict": True,
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "step_analysis": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "step": {"type": "integer"},
+                                    "action": {"type": "string"},
+                                    "detailed_reasoning": {"type": "string"},
+                                    "score": {
+                                        "type": "number",
+                                        "minimum": score_min,
+                                        "maximum": score_max,
+                                    },
+                                },
+                                "required": ["step", "action", "detailed_reasoning", "score"],
+                                "additionalProperties": False,
+                            },
+                        },
+                        "overall_assessment": {"type": "string"},
+                    },
+                    "required": ["step_analysis", "overall_assessment"],
+                    "additionalProperties": False,
+                },
+            },
+        }
 
     try:
         response = chat_completion_with_retries(
                     model=llm_model,
                     sys_prompt=sys_prompt,
                     prompt=user_prompt,
-                    max_tokens=20000,
+                    max_tokens=max_tokens,
                     temperature=temperature,
                     response_format=response_format
                 )
@@ -355,7 +664,31 @@ Provide complete JSON response:"""
             return [entry.get('reward', 0) for entry in game_history], ["No reasoning available" for _ in game_history]
 
         if isinstance(response_data, dict):
-            if 'step_analysis' in response_data:
+            if 'scores' in response_data:
+                raw_scores = response_data.get('scores', [])
+
+                scores = []
+                reasonings = []
+
+                for i in range(len(game_history)):
+                    score = raw_scores[i] if i < len(raw_scores) else 0
+                    score = _clamp_score(score, score_min, score_max)
+                    scores.append(score)
+                    reasonings.append("Compact Llama-2 step scoring: no per-step reasoning.")
+
+                if len(raw_scores) != len(game_history):
+                    print(
+                        f"[Warning] Compact evaluator returned {len(raw_scores)} scores "
+                        f"for {len(game_history)} steps. Missing/excess scores were handled. "
+                        f"This usually means the model ignored the required array length."
+                    )
+
+                if 'overall_assessment' in response_data:
+                    print(f"Overall Assessment: {response_data['overall_assessment']}")
+                    print("=" * 50)
+
+                return scores, reasonings
+            elif 'step_analysis' in response_data:
                 step_analyses = response_data['step_analysis']
 
                 analysis_dict = {}

@@ -1,0 +1,1089 @@
+Benchmark: alfworld, Game: library, Model: llama-3-instruct, Episode: 248, Task index: 49, Attempt index: 3, Seed for episode: 0
+Task: clean some egg and put it in microwave.
+Game file: /home/m.iskornev/.cache/alfworld/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120554_888709/game.tw-pddl
+ALFWorld task_index=49, attempt_index=3, repeat=5
+Guiding prompt: Explore the environment and try to maximize your score.
+==========
+[STEP] 0
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: -= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "No progress has been made so far. The task goal is to clean some egg and put it in microwave. We need to find an egg, clean it, and then put it in the microwave.",
+    "next_objective": "Find an egg to clean and put in the microwave",
+    "reasoning1": "Going to the cabinet might give us access to kitchen utensils or dishes where we can find an egg.",
+    "option1": "go to cabinet 1",
+    "confidence1": 30,
+    "reasoning2": "Going to the countertop might reveal a plate or bowl with an egg on it, or some cleaning supplies to clean an egg.",
+    "option2": "go to countertop 1",
+    "confidence2": 30,
+    "reasoning3": "Looking around the environment might help us identify an egg or a potential source of cleaning supplies.",
+    "option3": "look",
+    "confidence3": 40,
+    "best_action": 3
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 1
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You are in the middle of a room. Looking quickly around you, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We haven't started cleaning the egg yet. We need to find the egg and the microwave.",
+    "next_objective": "Find the microwave",
+    "reasoning1": "The microwave is our target for putting the egg in. We need to find it first.",
+    "option1": "go to microwave 1",
+    "confidence1": 60,
+    "reasoning2": "Inventory will give us information about the objects we can use or find in the room.",
+    "option2": "inventory",
+    "confidence2": 20,
+    "reasoning3": "Looking around the room again might give us a better understanding of our surroundings.",
+    "option3": "look",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 2
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 17. The microwave 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have arrived at the microwave, but it is closed. We need to examine the microwave to check if it's clean and ready for the egg, and then open it to put the egg inside.",
+  "next_objective": "Examine the microwave and open it to put the egg inside",
+  "reasoning1": "Examining the microwave will help us check if it's clean and ready for the egg.",
+  "option1": "examine microwave 1",
+  "confidence1": 40,
+  "reasoning2": "Opening the microwave will allow us to put the egg inside.",
+  "option2": "open microwave 1",
+  "confidence2": 30,
+  "reasoning3": "Going to a nearby cabinet might give us an opportunity to find an egg to put in the microwave.",
+  "option3": "go to cabinet 1",
+  "confidence3": 30,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to cabinet 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 3
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 13. On the cabinet 1, you see a mug 1, and a peppershaker 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take mug 1 from cabinet 1', 'take peppershaker 1 from cabinet 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have arrived at loc 13 and are standing in front of cabinet 1. We see a mug 1 and a peppershaker 1 on the cabinet. Our goal is to clean some egg and put it in the microwave. We still need to find the egg and the microwave.",
+  "next_objective": "Find the egg and the microwave",
+  "reasoning1": "We can try to find the egg in one of the cabinets.",
+  "option1": "go to cabinet 2",
+  "confidence1": 30,
+  "reasoning2": "We can also try to find the microwave and see if it's open.",
+  "option2": "go to microwave 1",
+  "confidence2": 40,
+  "reasoning3": "We can also try to find the egg in a different cabinet.",
+  "option3": "go to cabinet 3",
+  "confidence3": 30,
+  "best_action": 2
+}
+[CHOSEN_ACTION] go to cabinet 2
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 4
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 11. The cabinet 2 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine cabinet 2', 'go to cabinet 1', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open cabinet 2']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have arrived at the cabinet 2, but it's closed. You need to open it or go to a different location to progress.",
+    "next_objective": "Open the cabinet 2 or go to a different location to find the egg.",
+    "reasoning1": "Opening the cabinet 2 might give you access to the egg or other objects that can help you with the task.",
+    "option1": "examine cabinet 2",
+    "confidence1": 40,
+    "reasoning2": "Going to a different location might give you a better chance of finding the egg or other objects that can help you with the task.",
+    "option2": "go to cabinet 3",
+    "confidence2": 30,
+    "reasoning3": "Going to the microwave might give you access to the microwave to put the egg in, but you need to find the egg first.",
+    "option3": "go to microwave 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 5
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 17. The microwave 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have successfully navigated to the microwave, but it is still closed. The task remains to clean some egg and put it in the microwave.",
+  "next_objective": "Clean the egg and open the microwave.",
+  "reasoning1": "We need to clean the egg before putting it in the microwave, and then open the microwave to place the egg inside.",
+  "option1": "examine microwave 1",
+  "confidence1": 60,
+  "reasoning2": "Opening the microwave will allow us to place the egg inside, which is a crucial step in completing the task.",
+  "option2": "open microwave 1",
+  "confidence2": 40,
+  "reasoning3": "Examining the microwave might give us information about its state or any potential obstacles that we need to overcome.",
+  "option3": "examine microwave 1",
+  "confidence3": 0,
+  "best_action": 2
+}
+[CHOSEN_ACTION] open microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 6
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You open the microwave 1. The microwave 1 is open. In it, you see a potato 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['close microwave 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take potato 2 from microwave 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have opened the microwave and found a potato, but the task is to clean an egg and put it in the microwave. You still need to clean the egg and put it in the microwave.",
+  "next_objective": "Find the egg and put it in the microwave",
+  "reasoning1": "To complete the task, you need to find the egg and put it in the microwave.",
+  "option1": "go to cabinet 1",
+  "confidence1": 30,
+  "reasoning2": "The cabinet might contain the egg, and it's a good starting point to search for it.",
+  "option2": "go to countertop 1",
+  "confidence2": 20,
+  "reasoning3": "The countertop might also contain the egg, and it's a common place to find food items.",
+  "option3": "inventory",
+  "confidence3": 50,
+  "best_action": 3
+}
+[CHOSEN_ACTION] go to countertop 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 7
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 12. On the countertop 1, you see a bowl 2, a egg 3, a fork 1, a glassbottle 1, and a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 2 from countertop 1', 'take egg 3 from countertop 1', 'take fork 1 from countertop 1', 'take glassbottle 1 from countertop 1', 'take mug 2 from coffeemachine 1', 'take mug 2 from countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The egg is found on the countertop 1, but it needs to be cleaned and put in the microwave. The microwave is now open, but there's a potato in it. The goal is to clean the egg and put it in the microwave.",
+    "next_objective": "Clean the egg and put it in the microwave",
+    "reasoning1": "We need to clean the egg first, and it's on the countertop 1.",
+    "option1": "take egg 3 from countertop 1",
+    "confidence1": 30,
+    "reasoning2": "Then, we need to put the cleaned egg in the microwave, but we need to close it first.",
+    "option2": "close microwave 1",
+    "confidence2": 30,
+    "reasoning3": "After closing the microwave, we can put the egg inside and complete the task.",
+    "option3": "put egg 3 in microwave 1",
+    "confidence3": 40,
+    "best_action": 1
+}
+[CHOSEN_ACTION] take egg 3 from countertop 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 8
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You pick up the egg 3 from the countertop 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine egg 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put egg 3 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have successfully picked up an egg from the countertop. Now, you need to clean it and put it in the microwave.",
+    "next_objective": "Clean the egg and put it in the microwave",
+    "reasoning1": "Cleaning the egg is necessary to progress with the task.",
+    "option1": "examine egg 3",
+    "confidence1": 30,
+    "reasoning2": "Going to the microwave is necessary to put the cleaned egg inside.",
+    "option2": "go to microwave 1",
+    "confidence2": 40,
+    "reasoning3": "Putting the egg in the microwave is the final step of the task.",
+    "option3": "put egg 3 in/on microwave 1",
+    "confidence3": 30,
+    "best_action": 3
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 9
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine egg 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put egg 3 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have successfully navigated to the countertop 1, picked up the egg 3, and examined the coffeemachine 1. However, we still need to clean the egg 3 and put it in the microwave 1.",
+    "next_objective": "Clean the egg 3 and put it in the microwave 1.",
+    "reasoning1": "We need to clean the egg 3 before we can put it in the microwave 1.",
+    "option1": "go to cabinet 1",
+    "confidence1": 20,
+    "reasoning2": "Examining the countertop 1 might reveal something useful, such as a cleaning tool or a recipe.",
+    "option2": "examine countertop 1",
+    "confidence2": 30,
+    "reasoning3": "Examining the egg 3 might give us an idea of how to clean it effectively.",
+    "option3": "examine egg 3",
+    "confidence3": 50,
+    "best_action": 3
+}
+[CHOSEN_ACTION] examine egg 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 10
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: There's nothing special about egg 3.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine egg 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put egg 3 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The current state is that the egg 3 has been taken from the countertop 1, but it still needs to be cleaned. The task goal is to clean the egg and put it in the microwave.",
+    "next_objective": "Clean the egg 3",
+    "reasoning1": "The task goal is to clean the egg 3, and the current state is that the egg 3 is in the inventory.",
+    "option1": "examine egg 3",
+    "confidence1": 50,
+    "reasoning2": "Cleaning the egg 3 is necessary to complete the task, and the current state is that the egg 3 is in the inventory.",
+    "option2": "inventory",
+    "confidence2": 20,
+    "reasoning3": "Looking around the room might reveal something that can help with cleaning the egg 3 or putting it in the microwave.",
+    "option3": "look",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine egg 3
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 11
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: There's nothing special about egg 3.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine egg 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put egg 3 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have successfully navigated to the microwave and retrieved an egg from the countertop. The next step is to clean the egg and put it in the microwave.",
+    "next_objective": "Clean the egg and put it in the microwave",
+    "reasoning1": "Cleaning the egg will make it suitable for cooking in the microwave.",
+    "option1": "go to microwave 1",
+    "confidence1": 30,
+    "reasoning2": "You should examine the microwave to see if there are any objects inside that could be used for cleaning the egg.",
+    "option2": "examine microwave 1",
+    "confidence2": 40,
+    "reasoning3": "You can use an object from the countertop to clean the egg.",
+    "option3": "examine countertop 1",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 12
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine egg 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put egg 3 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have already picked up the egg 3 from the countertop 1. To complete the task, you need to clean the egg 3 and put it in the microwave 1.",
+  "next_objective": "Clean the egg 3 and put it in the microwave 1",
+  "reasoning1": "Since you have the egg 3, the next step would be to clean it, which will make it ready to be put in the microwave 1.",
+  "option1": "clean egg 3",
+  "confidence1": 60,
+  "reasoning2": "Going to the microwave 1 will allow you to put the egg 3 inside it, which is a necessary step to complete the task.",
+  "option2": "go to microwave 1",
+  "confidence2": 40,
+  "reasoning3": "Looking around will help you find any objects or areas that might be relevant to the task, possibly giving you a new lead or idea on how to proceed.",
+  "option3": "look",
+  "confidence3": 0,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 13
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine egg 3', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put egg 3 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The egg has been picked up, but it still needs to be cleaned and put in the microwave.",
+    "next_objective": "Clean the egg and put it in the microwave.",
+    "reasoning1": "The goal is to clean the egg and put it in the microwave, so we need to find a way to do that.",
+    "option1": "go to microwave 1",
+    "confidence1": 40,
+    "reasoning2": "We have the egg and the microwave is nearby, so going there is a good next step.",
+    "option2": "examine egg 3",
+    "confidence2": 30,
+    "reasoning3": "Examine the egg to see if there are any special properties or requirements for cleaning it.",
+    "option3": "inventory",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] go to microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 14
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 17. The microwave 1 is open. In it, you see a potato 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['close microwave 1', 'examine egg 3', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'heat egg 3 with microwave 1', 'inventory', 'look', 'put egg 3 in/on microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The egg 3 has been taken from the countertop 1, but it remains to be cleaned and put in the microwave. The current location is the microwave, but it contains a potato, not the egg.",
+    "next_objective": "Clean the egg and put it in the microwave.",
+    "reasoning1": "To put the egg in the microwave, we need to put it in the microwave first. This action directly progresses toward the task goal.",
+    "option1": "put egg 3 in/on microwave 1",
+    "confidence1": 80,
+    "reasoning2": "To put the egg in the microwave, we need to have the egg first. Since we already have the egg, this action is the next logical step.",
+    "option2": "go to countertop 1",
+    "confidence2": 10,
+    "reasoning3": "This action is not directly related to the task goal, but it might provide additional information about the environment. However, it's not a priority at this moment.",
+    "option3": "examine microwave 1",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] put egg 3 in/on microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 15
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You put the egg 3 in/on the microwave 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['close microwave 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take egg 3 from microwave 1', 'take potato 2 from microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The egg has been taken from the countertop and placed in the microwave, but the task remains incomplete because the egg still needs to be cleaned.",
+    "next_objective": "Clean the egg and then close the microwave to complete the task.",
+    "reasoning1": "We need to clean the egg before putting it in the microwave to complete the task.",
+    "option1": "take egg 3 from microwave 1",
+    "confidence1": 40,
+    "reasoning2": "We need to examine the microwave to see if there are any objects or messages that can help us complete the task.",
+    "option2": "examine microwave 1",
+    "confidence2": 30,
+    "reasoning3": "Cleaning the egg is the most important step left in the task, and it is not directly related to the current location, so we should take the egg out of the microwave and clean it.",
+    "option3": "take egg 3 from microwave 1",
+    "confidence3": 30,
+    "best_action": 3
+}
+[CHOSEN_ACTION] close microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 16
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You close the microwave 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The egg has been put in the microwave, but it needs to be cleaned. The task goal has been partially achieved, but it still remains to be cleaned.",
+  "next_objective": "Clean the egg",
+  "reasoning1": "The egg was already picked up, but it still needs to be cleaned.",
+  "option1": "examine egg 3",
+  "confidence1": 40,
+  "reasoning2": "This action is not directly related to cleaning the egg, but it could provide information about the egg's current state.",
+  "option2": "go to cabinet 1",
+  "confidence2": 20,
+  "reasoning3": "Cabinets may contain cleaning supplies, but this action is not directly related to cleaning the egg.",
+  "option3": "go to countertop 1",
+  "confidence3": 40,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to countertop 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 17
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 12. On the countertop 1, you see a bowl 2, a fork 1, a glassbottle 1, and a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 2 from countertop 1', 'take fork 1 from countertop 1', 'take glassbottle 1 from countertop 1', 'take mug 2 from coffeemachine 1', 'take mug 2 from countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The egg has been taken from the countertop, but it still needs to be cleaned and put in the microwave. The task is halfway completed.",
+    "next_objective": "Clean the egg and put it in the microwave.",
+    "reasoning1": "Cleaning the egg is a necessary step before putting it in the microwave.",
+    "option1": "examine egg 3",
+    "confidence1": 60,
+    "reasoning2": "Going to the microwave is necessary to put the cleaned egg inside.",
+    "option2": "go to microwave 1",
+    "confidence2": 20,
+    "reasoning3": "Taking a bowl from the countertop is not directly relevant to the task, but it might provide some useful items.",
+    "option3": "take bowl 2 from countertop 1",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 18
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 2 from countertop 1', 'take fork 1 from countertop 1', 'take glassbottle 1 from countertop 1', 'take mug 2 from coffeemachine 1', 'take mug 2 from countertop 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "An egg has been taken from the countertop 1, but it is still dirty and needs to be cleaned. The egg is now in the microwave 1, but it's not clear if it's been cleaned yet.",
+  "next_objective": "Clean the egg and put it in the microwave.",
+  "reasoning1": "The egg is already in the microwave, so the next step is to clean it.",
+  "option1": "examine egg 3",
+  "confidence1": 70,
+  "reasoning2": "Cleaning the egg will make it ready to be cooked in the microwave.",
+  "option2": "take egg 3 from microwave 1",
+  "confidence2": 10,
+  "reasoning3": "This action is unlikely to be helpful, as the egg is already in the microwave, and taking it out would undo the progress made so far.",
+  "option3": "inventory",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 19
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 2 from countertop 1', 'take fork 1 from countertop 1', 'take glassbottle 1 from countertop 1', 'take mug 2 from coffeemachine 1', 'take mug 2 from countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have cleaned the egg and put it in the microwave, but you haven't cleaned the egg before putting it in the microwave.",
+    "next_objective": "Clean the egg and then put it in the microwave",
+    "reasoning1": "Examine the egg to see if it's dirty and needs cleaning.",
+    "option1": "examine egg 3",
+    "confidence1": 70,
+    "reasoning2": "Take the egg from the countertop to prepare it for cleaning.",
+    "option2": "take egg 3 from countertop 1",
+    "confidence2": 20,
+    "reasoning3": "Go to the microwave to put the cleaned egg in it.",
+    "option3": "go to microwave 1",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 20
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 2 from countertop 1', 'take fork 1 from countertop 1', 'take glassbottle 1 from countertop 1', 'take mug 2 from coffeemachine 1', 'take mug 2 from countertop 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have successfully retrieved the egg from the countertop and placed it in the microwave. However, the task goal is to clean the egg, which has not been achieved yet.",
+  "next_objective": "Clean the egg and then put it in the microwave",
+  "reasoning1": "Cleaning the egg is a necessary step before putting it in the microwave",
+  "option1": "take egg 3 from microwave 1",
+  "confidence1": 20,
+  "reasoning2": "Examine the countertop to see if there are any cleaning objects or materials available",
+  "option2": "examine countertop 1",
+  "confidence2": 30,
+  "reasoning3": "The microwave is already open, so going there won't provide any new information",
+  "option3": "go to cabinet 1",
+  "confidence3": 50,
+  "best_action": 2
+}
+[CHOSEN_ACTION] examine countertop 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 21
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the countertop 1, you see a bowl 2, a fork 1, a glassbottle 1, and a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 2 from countertop 1', 'take fork 1 from countertop 1', 'take glassbottle 1 from countertop 1', 'take mug 2 from coffeemachine 1', 'take mug 2 from countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have already cleaned some egg and put it in the microwave, but we still need to clean the egg before putting it in the microwave.",
+    "next_objective": "Clean the egg before putting it in the microwave.",
+    "reasoning1": "Examine the egg to see if it needs any cleaning.",
+    "option1": "examine egg 3",
+    "confidence1": 80,
+    "reasoning2": "Go to the cabinet to look for cleaning supplies, such as a cloth or soap.",
+    "option2": "go to cabinet 1",
+    "confidence2": 10,
+    "reasoning3": "Take the egg to the sink to clean it under running water.",
+    "option3": "go to sinkbasin 1",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 22
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'take bowl 2 from countertop 1', 'take fork 1 from countertop 1', 'take glassbottle 1 from countertop 1', 'take mug 2 from coffeemachine 1', 'take mug 2 from countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "We have successfully put the egg in the microwave, but we need to clean the egg first.",
+    "next_objective": "Clean the egg.",
+    "reasoning1": "Since the egg is dirty, we need to clean it before putting it in the microwave.",
+    "option1": "take fork 1 from countertop 1",
+    "confidence1": 40,
+    "reasoning2": "We could use the fork to clean the egg, but it might not be the most effective method.",
+    "option2": "take glassbottle 1 from countertop 1",
+    "confidence2": 30,
+    "reasoning3": "The glass bottle might not be useful for cleaning the egg, but we could use it to hold water or other cleaning agents.",
+    "option3": "examine countertop 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] take fork 1 from countertop 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 23
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You pick up the fork 1 from the countertop 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine fork 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put fork 1 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The task goal is to clean some egg and put it in the microwave. The egg is already in the microwave, but it is not clean. The next step is to clean the egg.",
+    "next_objective": "Clean the egg",
+    "reasoning1": "Examine the egg to determine how to clean it.",
+    "option1": "examine egg 3",
+    "confidence1": 70,
+    "reasoning2": "Examine the countertop where the egg was found to see if there are any cleaning tools available.",
+    "option2": "examine countertop 1",
+    "confidence2": 20,
+    "reasoning3": "Examine the microwave to see if there are any cleaning tools or instructions for cleaning the egg.",
+    "option3": "examine microwave 1",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 24
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine fork 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put fork 1 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The egg has been placed in the microwave, but it still needs to be cleaned and heated. The current location is the coffeemachine 1, and there are several objects in the surrounding area.",
+  "next_objective": "Clean the egg and heat it in the microwave",
+  "reasoning1": "Examine the countertop 1 to find any cleaning tools or other objects that could aid in cleaning the egg.",
+  "option1": "examine countertop 1",
+  "confidence1": 70,
+  "reasoning2": "Take the fork 1 from the countertop 1 to potentially use it for cleaning the egg.",
+  "option2": "take fork 1 from countertop 1",
+  "confidence2": 15,
+  "reasoning3": "Go to the microwave 1 to start heating the egg, but first, we need to clean it.",
+  "option3": "go to microwave 1",
+  "confidence3": 15,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine countertop 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 25
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the countertop 1, you see a bowl 2, a glassbottle 1, and a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine fork 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put fork 1 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have already cleaned an egg and put it in the microwave, but it's unclear if the egg is clean enough or if the microwave is ready for use. The current objective is to progress toward the task goal.",
+    "next_objective": "Examine the countertop 1 to see if there are any other items that could be used to clean the egg or if there are any other relevant objects.",
+    "reasoning1": "Examining the countertop 1 could reveal items that would help clean the egg or progress toward the task goal.",
+    "option1": "examine countertop 1",
+    "confidence1": 40,
+    "reasoning2": "Although the egg is already in the microwave, examining it could reveal its current state and what needs to be done to achieve the task goal.",
+    "option2": "examine egg 3",
+    "confidence2": 20,
+    "reasoning3": "Going to the microwave 1 could allow you to adjust its settings or check its status, which could be useful for the task.",
+    "option3": "go to microwave 1",
+    "confidence3": 40,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine countertop 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 26
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the countertop 1, you see a bowl 2, a glassbottle 1, and a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine fork 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put fork 1 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The egg has been placed in the microwave, but it needs to be cleaned before it's put in the microwave. The current location is the countertop 1, where there are other objects, but no cleaning tools.",
+  "next_objective": "Clean the egg and then put it in the microwave",
+  "reasoning1": "Cleaning the egg is necessary before putting it in the microwave. Examine the countertop to see if there are any objects that can be used for cleaning.",
+  "option1": "examine countertop 1",
+  "confidence1": 70,
+  "reasoning2": "Since there are no cleaning tools on the countertop, examine the cabinets to see if there are any cleaning supplies.",
+  "option2": "go to cabinet 1",
+  "confidence2": 15,
+  "reasoning3": "Another option is to examine the coffee machine to see if it has any cleaning supplies or if it can be used to clean the egg.",
+  "option3": "examine coffeemachine 1",
+  "confidence3": 15,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine countertop 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 27
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the countertop 1, you see a bowl 2, a glassbottle 1, and a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine fork 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put fork 1 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The egg has been taken from the countertop and placed in the microwave. However, the egg has not been cleaned yet, and the microwave has been closed. The current objective is to clean the egg.",
+    "next_objective": "Clean the egg and then put it in the microwave to cook it",
+    "reasoning1": "Cleaning the egg is necessary to progress with the task.",
+    "option1": "examine egg 3",
+    "confidence1": 40,
+    "reasoning2": "This action will allow us to assess the state of the egg and determine the next step.",
+    "option2": "take egg 3 from microwave 1 and go to sinkbasin 1 is not in REFERENCE ACTIONS, however take fork 1 from countertop 1 and go to sinkbasin 1 is not in REFERENCE ACTIONS but take fork 1 is and go to sinkbasin 1 is not in REFERENCE ACTIONS, however we do have 'examine fork 1' which might allow us to assess the fork and then use it to clean the egg, then we could go to sinkbasin 1 but this is not in REFERENCE ACTIONS, but 'go to sinkbasin 1' is not in REFERENCE ACTIONS but 'go to cabinet 1' is in REFERENCE ACTIONS",
+    "confidence2": 30,
+    "reasoning3": "Cabinets often contain cleaning supplies, so this action might help us find something to clean the egg.",
+    "option3": "go to cabinet 1",
+    "confidence3": 30,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine coffeemachine 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 28
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: On the coffeemachine 1, you see a mug 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine fork 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put fork 1 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The egg has been put in the microwave, but it needs to be cleaned first. The current location is the coffeemachine 1, and the task goal is to clean some egg and put it in the microwave.",
+  "next_objective": "Clean the egg and then put it in the microwave.",
+  "reasoning1": "Examine the countertop 1 to see if there's anything that can be used to clean the egg.",
+  "option1": "examine countertop 1",
+  "confidence1": 30,
+  "reasoning2": "Examine the coffeemachine 1 to see if there's anything that can be used to clean the egg.",
+  "option2": "examine coffeemachine 1",
+  "confidence2": 20,
+  "reasoning3": "Look at the current location to see if there's anything that can be used to clean the egg.",
+  "option3": "look",
+  "confidence3": 50,
+  "best_action": 3
+}
+[CHOSEN_ACTION] look
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 29
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You are facing the coffeemachine 1, and countertop 1. Next to it, you see nothing.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine coffeemachine 1', 'examine countertop 1', 'examine fork 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put fork 1 in/on countertop 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "We have cleaned the egg but it's still not in the microwave. We also have a fork in our hand. We need to put the egg in the microwave now.",
+  "next_objective": "Put the egg in the microwave",
+  "reasoning1": "To put the egg in the microwave, we need to be in the microwave's location.",
+  "option1": "go to microwave 1",
+  "confidence1": 60,
+  "reasoning2": "Since we already have the fork, we can use it to clean the egg or put it in the microwave.",
+  "option2": "examine fork 1",
+  "confidence2": 20,
+  "reasoning3": "Looking around won't directly help us put the egg in the microwave, but it might give us an idea of what to do next.",
+  "option3": "look",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 30
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 17. The microwave 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have already cleaned the egg and put it in the microwave. However, the microwave is currently closed, and the task goal is to clean some egg and put it in the microwave. This means the task is mostly complete, but the microwave needs to be opened to achieve the goal.",
+    "next_objective": "Open the microwave to achieve the task goal",
+    "reasoning1": "The microwave is currently closed, and opening it is necessary to complete the task goal.",
+    "option1": "open microwave 1",
+    "confidence1": 90,
+    "reasoning2": "Cleaning the egg is already done, and now the focus should be on putting it in the microwave, but since the microwave is already open, this action won't progress the task but is not invalid",
+    "option2": "put egg 3 in/on microwave 1",
+    "confidence2": 5,
+    "reasoning3": "This action is already done, and there's no need to repeat it.",
+    "option3": "examine microwave 1",
+    "confidence3": 5,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine fork 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 31
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: There's nothing special about fork 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The egg has been put in the microwave, but it needs to be cleaned first. The goal is to clean the egg and put it in the microwave. Currently, the egg is inside the microwave, but it's not clean.",
+    "next_objective": "Clean the egg and put it in the microwave",
+    "reasoning1": "Examine the egg to see if it's clean",
+    "option1": "examine egg 3",
+    "confidence1": 60,
+    "reasoning2": "Open the microwave to check if the egg is clean and if there are any other objects that need to be cleaned or removed",
+    "option2": "open microwave 1",
+    "confidence2": 20,
+    "reasoning3": "Look around the microwave to see if there are any cleaning tools or objects that can be used to clean the egg",
+    "option3": "look",
+    "confidence3": 20,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine fork 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 32
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: There's nothing special about fork 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The egg has been placed in the microwave, but it needs to be cleaned first. The current location is the microwave, and there's a fork and a potato inside. The next step is to clean the egg.",
+    "next_objective": "Clean the egg",
+    "reasoning1": "Examine the microwave to see if there's any way to clean the egg inside.",
+    "option1": "examine microwave 1",
+    "confidence1": 70,
+    "reasoning2": "Check if there are any cleaning utensils nearby that can be used to clean the egg.",
+    "option2": "examine countertop 1",
+    "confidence2": 20,
+    "reasoning3": "Consider using the fork to clean the egg, if it's not too dirty.",
+    "option3": "examine fork 1",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] examine microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 33
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: The microwave 1 is closed.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "The microwave is closed, and the fork is nearby. To progress, we need to either open the microwave, find the egg to clean, or move to a different location.",
+    "next_objective": "Open the microwave or find the egg to clean",
+    "reasoning1": "Opening the microwave will allow us to put the egg inside.",
+    "option1": "open microwave 1",
+    "confidence1": 70,
+    "reasoning2": "Finding the egg to clean is essential for completing the task.",
+    "option2": "inventory",
+    "confidence2": 20,
+    "reasoning3": "Moving to a different location might provide new opportunities or objects.",
+    "option3": "go to countertop 1",
+    "confidence3": 10,
+    "best_action": 1
+}
+[CHOSEN_ACTION] inventory
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 34
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You are carrying: a fork 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+    "progress_analysis": "You have successfully put the egg in the microwave and closed it. However, the egg is not clean. You are now carrying a fork. Your next step should be to clean the egg.",
+    "next_objective": "Clean the egg",
+    "reasoning1": "You have the necessary tool, a fork, to clean the egg. Using this tool can help you progress toward the task goal.",
+    "option1": "examine fork 1",
+    "confidence1": 30,
+    "reasoning2": "Cleaning the egg is necessary before putting it in the microwave. Using the microwave will help you progress toward the task goal.",
+    "option2": "open microwave 1",
+    "confidence2": 40,
+    "reasoning3": "You can use the microwave to heat up the egg, which is a crucial step in the task. Using the microwave will help you progress toward the task goal.",
+    "option3": "look",
+    "confidence3": 30,
+    "best_action": 2
+}
+[CHOSEN_ACTION] open microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 35
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You open the microwave 1. The microwave 1 is open. In it, you see a egg 3, and a potato 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['close microwave 1', 'examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have opened the microwave, but you need to clean the egg and put it in the microwave.",
+  "next_objective": "Clean the egg and put it in the microwave.",
+  "reasoning1": "Examine the egg to check if it needs to be cleaned.",
+  "option1": "examine egg 3",
+  "confidence1": 40,
+  "reasoning2": "Put the egg in the microwave to start the cleaning process.",
+  "option2": "put egg 3 in microwave 1",
+  "confidence2": 30,
+  "reasoning3": "Open the microwave again to put the egg inside, as it is currently open.",
+  "option3": "open microwave 1",
+  "confidence3": 30,
+  "best_action": 3
+}
+[CHOSEN_ACTION] examine microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 36
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: The microwave 1 is open. In it, you see a egg 3, and a potato 2.
+----------
+[INV] 
+[VALID_ACTIONS] ['close microwave 1', 'examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have successfully opened the microwave and observed the contents. However, the task is not yet complete as the egg needs to be cleaned and put in the microwave. Additionally, the fork you picked up is not relevant to the task.",
+  "next_objective": "Clean the egg and put it in the microwave.",
+  "reasoning1": "Cleaning the egg is a necessary step before putting it in the microwave. This action directly progresses toward the task goal.",
+  "option1": "examine egg 3",
+  "confidence1": 60,
+  "reasoning2": "This action can potentially lead to the discovery of a cleaning method or tool, which is necessary for the task.",
+  "option2": "examine microwave 1",
+  "confidence2": 20,
+  "reasoning3": "This action might not directly contribute to the task, but it could provide additional information about the microwave or its contents.",
+  "option3": "inventory",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] close microwave 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 37
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You close the microwave 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "You have successfully arrived at the microwave and opened it, but you still need to clean the egg and put it in the microwave. You also need to get rid of the potato that is currently in the microwave.",
+  "next_objective": "Clean the egg and put it in the microwave",
+  "reasoning1": "Cleaning the egg is necessary to complete the task, and it is a direct step towards the goal.",
+  "option1": "examine egg 3",
+  "confidence1": 30,
+  "reasoning2": "You need to get rid of the potato that is currently in the microwave to make space for the egg.",
+  "option2": "take potato 2 from microwave 1",
+  "confidence2": 20,
+  "reasoning3": "You need to clean the egg before putting it in the microwave.",
+  "option3": "examine egg 3",
+  "confidence3": 50,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine fork 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 38
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: There's nothing special about fork 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['examine fork 1', 'examine microwave 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to sinkbasin 1', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'open microwave 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The current task is to clean some egg and put it in the microwave. We have a fork in our inventory, but the egg in the microwave is not clean. We need to find a way to clean the egg and then put it in the microwave.",
+  "next_objective": "Clean the egg and put it in the microwave",
+  "reasoning1": "We need to clean the egg first. Then, we can put it in the microwave. To clean the egg, we might need to find a cleaning tool or a sink to wash the egg.",
+  "option1": "go to sinkbasin 1",
+  "confidence1": 40,
+  "reasoning2": "Since we already have a fork in our inventory, we might be able to use it to clean the egg. However, using a fork to clean the egg might not be the most effective method. Still, it's worth a try.",
+  "option2": "examine fork 1",
+  "confidence2": 20,
+  "reasoning3": "We could also try to open the microwave and see if there's anything inside that we can use to clean the egg. However, this might not be the most effective way to clean the egg either.",
+  "option3": "open microwave 1",
+  "confidence3": 40,
+  "best_action": 1
+}
+[CHOSEN_ACTION] go to sinkbasin 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+==========
+[STEP] 39
+----------
+[OBS] Task: clean some egg and put it in microwave.
+Observation: You arrive at loc 29. On the sinkbasin 1, you see a cup 2, a plate 2, and a spatula 1.
+----------
+[INV] 
+[VALID_ACTIONS] ['clean fork 1 with sinkbasin 1', 'examine fork 1', 'examine sinkbasin 1', 'go to cabinet 1', 'go to cabinet 2', 'go to cabinet 3', 'go to cabinet 4', 'go to cabinet 5', 'go to cabinet 6', 'go to coffeemachine 1', 'go to countertop 1', 'go to countertop 2', 'go to countertop 3', 'go to drawer 1', 'go to drawer 2', 'go to drawer 3', 'go to fridge 1', 'go to garbagecan 1', 'go to microwave 1', 'go to shelf 1', 'go to shelf 2', 'go to shelf 3', 'go to stoveburner 1', 'go to stoveburner 2', 'go to stoveburner 3', 'go to stoveburner 4', 'go to toaster 1', 'inventory', 'look', 'put fork 1 in/on sinkbasin 1']
+[RAW_LLM_OUTPUT] {
+  "progress_analysis": "The agent has arrived at the sinkbasin and is carrying a fork. The task goal is to clean the egg and put it in the microwave.",
+  "next_objective": "Find a way to clean the egg and access the microwave.",
+  "reasoning1": "Examine the sinkbasin to see if there are any cleaning tools or objects that can be used to clean the egg.",
+  "option1": "examine sinkbasin 1",
+  "confidence1": 60,
+  "reasoning2": "Go to the microwave to open it and check if the egg is still inside. This could be the first step in putting the egg in the microwave.",
+  "option2": "go to microwave 1",
+  "confidence2": 20,
+  "reasoning3": "Use the fork to clean the egg, as the agent is carrying it. This might not be the most effective way to clean the egg, but it's an action that can be taken.",
+  "option3": "clean fork 1 with sinkbasin 1",
+  "confidence3": 20,
+  "best_action": 1
+}
+[CHOSEN_ACTION] examine sinkbasin 1
+----------
+[REWARD] 0.0
+[CUM_REWARD] 0.0
+----------
+
+Episode finished at step 39. Final score: 0.0
