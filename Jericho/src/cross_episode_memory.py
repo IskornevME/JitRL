@@ -24,7 +24,9 @@ class CrossEpisodeMemory:
         vector_dim: int = 1536,
         embedding_model: str = "text-embedding-ada-002",
         benchmark: str = "jericho",
-        eval_traj_max_tokens: int = 768
+        eval_traj_max_tokens: int = 768,
+        reward_mode: str = "llm",
+        use_env_reward_fallback: bool = True,
     ):
         self.base_dir = base_dir
         self.gamma = gamma
@@ -35,6 +37,14 @@ class CrossEpisodeMemory:
         self.benchmark = benchmark
         self.is_alfworld = benchmark == "alfworld"
         self.eval_traj_max_tokens = eval_traj_max_tokens
+        self.reward_mode = reward_mode
+        if self.reward_mode not in {"llm", "terminal_only"}:
+            raise ValueError(
+                f"Unsupported reward_mode={self.reward_mode!r}. "
+                "Expected one of: 'llm', 'terminal_only'."
+            )
+        self.use_env_reward_fallback = bool(use_env_reward_fallback)
+
         os.makedirs(self.base_dir, exist_ok=True)
         self.episodes_path = os.path.join(self.base_dir, 'episodes.jsonl')
         self.episodes_abstract_path = os.path.join(self.base_dir, 'episode_abstract.jsonl')
@@ -491,6 +501,74 @@ class CrossEpisodeMemory:
         state_vector = state_vector / (np.linalg.norm(state_vector) + 1e-8)
 
         return trajectory_context, current_env_info, history_vector, state_vector
+
+
+    def _to_float_reward(self, value: Any) -> float:
+        try:
+            return float(value or 0.0)
+        except (TypeError, ValueError):
+            return 0.0
+
+
+    def _memory_reward_from_step(self, step: Dict[str, Any]) -> float:
+        """Return the immediate reward stored in memory for one step.
+
+        reward_mode controls the primary reward source:
+        - llm: use llm_step_score as the primary per-step reward;
+        - terminal_only: use sparse terminal llm_step_score produced by
+          _compute_terminal_only_step_scores, i.e. [0, ..., terminal_reward].
+
+        use_env_reward_fallback controls whether env reward is used when the
+        primary reward is exactly zero.
+
+        Important:
+        - Discounting is NOT applied here.
+        - Discounting is applied later when discounted_return is computed from
+          stored future_rewards during retrieval.
+        """
+        primary_reward = self._to_float_reward(step.get('llm_step_score', 0.0))
+
+        if primary_reward != 0.0:
+            return primary_reward
+
+        if self.use_env_reward_fallback:
+            return self._to_float_reward(step.get('reward', 0.0))
+
+        return 0.0
+
+
+    def _compute_terminal_only_step_scores(
+        self,
+        num_steps: int,
+        success: bool,
+    ) -> tuple[List[float], List[str]]:
+        """Create sparse terminal immediate rewards for an episode.
+
+        The discounting is intentionally NOT applied here. It is applied later
+        in retrieve_similar_* when discounted_return is computed from
+        future_rewards.
+        """
+        scores = [0.0 for _ in range(num_steps)]
+
+        final_reward = 1.0 if success else 0.0
+        if num_steps > 0:
+            scores[-1] = final_reward
+
+        reasonings = [
+            (
+                "terminal_only reward mode: intermediate immediate reward is 0; "
+                "discounted return is computed during retrieval."
+            )
+            for _ in range(num_steps)
+        ]
+
+        if num_steps > 0:
+            reasonings[-1] = (
+                f"terminal_only reward mode: final immediate reward = {final_reward} "
+                f"because episode_success={success}; discounting is computed during retrieval."
+            )
+
+        return scores, reasonings
     
     def _store_step_in_vector_db(self, states: List[str], actions: List[str], step_index: int, episode_data: Dict[str, Any]):
         """Store a step in the dual vector databases (history + state).
@@ -517,10 +595,7 @@ class CrossEpisodeMemory:
 
             future_rewards = []
             for u in range(step_index, len(steps)):
-                step_reward = steps[u].get('llm_step_score', 0)
-                if step_reward == 0:
-                    step_reward = steps[u].get('reward', 0)
-                future_rewards.append(step_reward)
+                future_rewards.append(self._memory_reward_from_step(steps[u]))
 
             step_metadata = {
                 'episode_timestamp': episode_data.get('timestamp'),
@@ -556,7 +631,7 @@ class CrossEpisodeMemory:
         future_rewards = []
 
         for u in range(step_index, len(steps)):
-            future_rewards.append(steps[u].get('llm_step_score', 0) if steps[u].get('llm_step_score', 0) != 0 else steps[u].get('reward', 0))
+            future_rewards.append(self._memory_reward_from_step(steps[u]))
 
         # Prepare step metadata
         step_metadata = {
@@ -727,13 +802,19 @@ class CrossEpisodeMemory:
             sim1 = self._jaccard(query_history_tokens, history_tokens, ngram=1)
             similarity = sim1*0.3 + sim2*0.7
 
-            # Calculate discounted return using stored future rewards and current gamma
+            # Calculate discounted return using stored future rewards and current gamma.
+            # Do not apply any fallback here: future_rewards already contains
+            # the reward stream selected by reward_mode.
             future_rewards = metadata.get('future_rewards', [])
             discounted_return = 0.0
             for u, step_reward in enumerate(future_rewards):
-                llm_step_score = step_data.get('llm_step_score', 0)
+                try:
+                    step_reward = float(step_reward or 0.0)
+                except (TypeError, ValueError):
+                    step_reward = 0.0
+
                 discount = self.gamma ** u
-                discounted_return += discount * (step_reward if step_reward != 0 else llm_step_score)
+                discounted_return += discount * step_reward
                 # discounted_return += discount * (step_reward + llm_step_score)
 
             result = {
@@ -882,27 +963,42 @@ class CrossEpisodeMemory:
             delta_scores.append(delta)
             prev_score = current_score
 
-        num_steps = len(states) - 1 if success and len(states) > 0 else len(states)
+        # game_history contains one entry per executed (state, action) pair.
+        # Do not drop the last successful action: it is usually the action that
+        # actually completes the task.
+        num_steps = len(states)
 
         episode = {
             'timestamp': os.path.basename(self.base_dir),  # Use directory name as timestamp
-            'num_steps': len(states),
+            'num_steps': num_steps,
             'final_score': final_score,
             'success': success,
+            'reward_mode': self.reward_mode,
+            'use_env_reward_fallback': self.use_env_reward_fallback,
             'steps': [],
         }
 
-        print(f"Evaluating step scores for episode with {len(game_history)} steps using model: {self.eval_llm_model}...")
-        step_scores, step_reasonings = evaluate_step_scores_with_llm(
-                game_history=game_history,
-                state=state,
-                final_score=final_score,
-                success=success,
-                llm_model=self.eval_llm_model,
-                temperature=0.8,
-                benchmark=self.benchmark,
-                max_tokens=self.eval_traj_max_tokens,
+        if self.reward_mode == "terminal_only":
+            print(
+                f"Using terminal_only reward mode for episode with {num_steps} steps "
+                f"(success={success}, final_score={final_score})."
             )
+            step_scores, step_reasonings = self._compute_terminal_only_step_scores(
+                num_steps=num_steps,
+                success=success,
+            )
+        else:
+            print(f"Evaluating step scores for episode with {len(game_history)} steps using model: {self.eval_llm_model}...")
+            step_scores, step_reasonings = evaluate_step_scores_with_llm(
+                    game_history=game_history,
+                    state=state,
+                    final_score=final_score,
+                    success=success,
+                    llm_model=self.eval_llm_model,
+                    temperature=0.8,
+                    benchmark=self.benchmark,
+                    max_tokens=self.eval_traj_max_tokens,
+                )
         print(f"Generated step scores: {step_scores}")
         print(f"Generated step reasonings: {len(step_reasonings)} entries")
 
@@ -921,7 +1017,7 @@ class CrossEpisodeMemory:
             }
             episode['steps'].append(step)
 
-        if not success and episode['steps']:
+        if self.reward_mode != "terminal_only" and not success and episode['steps']:
             failure_penalty = -3 if self.is_alfworld else -10
             episode['steps'][-1]['reward'] = failure_penalty
 

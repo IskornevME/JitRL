@@ -54,17 +54,37 @@ class MemoryAgent:
             game_dir = os.path.join(base_output_dir, run_name)
             model_slug = getattr(self.args, 'llm_model', 'model').replace('/', '_').replace('\\', '_')
             agent_type = getattr(self.args, 'agent_type', 'our')
-            self.cross_mem_dir = os.path.join(game_dir, agent_type, model_slug)
+
             gamma = getattr(self.args, 'gamma', 0.95)
             llm_model = getattr(self.args, 'llm_model')
             eval_llm_model = getattr(self.args, 'eval_llm_model', None)
+            reward_mode = getattr(self.args, 'reward_mode', 'llm')
+            use_env_reward_fallback = getattr(self.args, 'use_env_reward_fallback', True)
+
+            fallback_slug = (
+                "env_reward_fallback_on"
+                if use_env_reward_fallback
+                else "env_reward_fallback_off"
+            )
+
+            # Keep memories from different reward modes separate.
+            # Otherwise terminal_only runs will mix with old llm-scored memory.
+            self.cross_mem_dir = os.path.join(
+                game_dir,
+                agent_type,
+                model_slug,
+                reward_mode,
+                fallback_slug
+            )
             self.cross_mem = CrossEpisodeMemory(
                 self.cross_mem_dir,
                 gamma=gamma,
                 llm_model=llm_model,
                 eval_llm_model=eval_llm_model,
                 benchmark=self.benchmark,
-                eval_traj_max_tokens=self.args.eval_traj_max_tokens
+                eval_traj_max_tokens=self.args.eval_traj_max_tokens,
+                reward_mode=reward_mode,
+                use_env_reward_fallback=use_env_reward_fallback,
             )
 
             # Load the latest guiding prompt from saved history if available and if update is enabled

@@ -125,6 +125,30 @@ def parse_args():
     parser.add_argument('--eval_llm_model', type=str, default='google/gemini-2.5-flash-preview-09-2025',
                     help='LLM model for evaluating step scores in cross-episode memory.')
 
+    # Reward assignment mode for cross-episode memory.
+    parser.add_argument(
+        '--reward_mode',
+        type=str,
+        default='llm',
+        choices=['llm', 'terminal_only'],
+        help=(
+            'How to assign per-step memory rewards: '
+            'llm = use LLM step-wise scoring; '
+            'terminal_only = put only the final episode reward on the last action '
+            'and let retrieval compute discounted returns.'
+        ),
+    )
+    parser.add_argument(
+        '--use_env_reward_fallback',
+        default=True,
+        action=argparse.BooleanOptionalAction,
+        help=(
+            'If enabled, when the selected per-step reward is zero, '
+            'fall back to the environment reward for this step. '
+            'Use --no-use_env_reward_fallback for pure LLM/terminal rewards.'
+        ),
+    )
+
     return parser.parse_args()
 
 
