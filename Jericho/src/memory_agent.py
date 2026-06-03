@@ -60,12 +60,15 @@ class MemoryAgent:
             eval_llm_model = getattr(self.args, 'eval_llm_model', None)
             reward_mode = getattr(self.args, 'reward_mode', 'llm')
             use_env_reward_fallback = getattr(self.args, 'use_env_reward_fallback', True)
+            terminal_step_penalty = float(getattr(self.args, 'terminal_step_penalty', 0.0))
 
             fallback_slug = (
                 "env_reward_fallback_on"
                 if use_env_reward_fallback
                 else "env_reward_fallback_off"
             )
+
+            penalty_slug = f"terminal_step_penalty_{terminal_step_penalty:g}"
 
             # Keep memories from different reward modes separate.
             # Otherwise terminal_only runs will mix with old llm-scored memory.
@@ -74,7 +77,8 @@ class MemoryAgent:
                 agent_type,
                 model_slug,
                 reward_mode,
-                fallback_slug
+                fallback_slug,
+                penalty_slug
             )
             self.cross_mem = CrossEpisodeMemory(
                 self.cross_mem_dir,
@@ -85,6 +89,7 @@ class MemoryAgent:
                 eval_traj_max_tokens=self.args.eval_traj_max_tokens,
                 reward_mode=reward_mode,
                 use_env_reward_fallback=use_env_reward_fallback,
+                terminal_step_penalty=terminal_step_penalty,
             )
 
             # Load the latest guiding prompt from saved history if available and if update is enabled

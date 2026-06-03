@@ -1,5 +1,6 @@
 import os
 import json
+import math
 import numpy as np
 import pickle
 from typing import List, Dict, Any, Optional
@@ -27,6 +28,7 @@ class CrossEpisodeMemory:
         eval_traj_max_tokens: int = 768,
         reward_mode: str = "llm",
         use_env_reward_fallback: bool = True,
+        terminal_step_penalty: float = 0.0,
     ):
         self.base_dir = base_dir
         self.gamma = gamma
@@ -44,6 +46,32 @@ class CrossEpisodeMemory:
                 "Expected one of: 'llm', 'terminal_only'."
             )
         self.use_env_reward_fallback = bool(use_env_reward_fallback)
+
+        try:
+            self.terminal_step_penalty = float(terminal_step_penalty)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(
+                f"Invalid terminal_step_penalty={terminal_step_penalty!r}; "
+                "expected a number."
+            ) from exc
+
+        if (
+            not math.isfinite(self.terminal_step_penalty)
+            or self.terminal_step_penalty < 0.0
+        ):
+            raise ValueError(
+                f"Invalid terminal_step_penalty={self.terminal_step_penalty!r}; "
+                "expected a finite non-negative number."
+            )
+
+        if (
+            self.terminal_step_penalty > 0.0
+            and self.reward_mode != "terminal_only"
+        ):
+            raise ValueError(
+                "terminal_step_penalty can be positive only when "
+                "reward_mode='terminal_only'."
+            )
 
         os.makedirs(self.base_dir, exist_ok=True)
         self.episodes_path = os.path.join(self.base_dir, 'episodes.jsonl')
@@ -537,6 +565,38 @@ class CrossEpisodeMemory:
         return 0.0
 
 
+    def _compute_discounted_return(self, future_rewards: List[float]) -> float:
+        """Compute the return used during retrieval and logit correction.
+
+        "future_rewards" contains immediate rewards for the stored action and
+        all later actions. In terminal_only mode, the terminal reward is
+        discounted here. The optional step penalty is subtracted after
+        discounting, so the penalty remains linear rather than being
+        discounted again.
+
+        For pure terminal_only mode without env fallback:
+            G_j = gamma ** (T - 1 - j) * R_final
+                  - terminal_step_penalty * (T - 1 - j)
+        """
+        discounted_return = 0.0
+
+        for u, step_reward in enumerate(future_rewards):
+            discounted_return += (
+                self.gamma ** u
+            ) * self._to_float_reward(step_reward)
+
+        if (
+            self.reward_mode == "terminal_only"
+            and self.terminal_step_penalty > 0.0
+        ):
+            num_later_actions = max(0, len(future_rewards) - 1)
+            discounted_return -= (
+                self.terminal_step_penalty * num_later_actions
+            )
+
+        return discounted_return
+
+
     def _compute_terminal_only_step_scores(
         self,
         num_steps: int,
@@ -806,16 +866,9 @@ class CrossEpisodeMemory:
             # Do not apply any fallback here: future_rewards already contains
             # the reward stream selected by reward_mode.
             future_rewards = metadata.get('future_rewards', [])
-            discounted_return = 0.0
-            for u, step_reward in enumerate(future_rewards):
-                try:
-                    step_reward = float(step_reward or 0.0)
-                except (TypeError, ValueError):
-                    step_reward = 0.0
-
-                discount = self.gamma ** u
-                discounted_return += discount * step_reward
-                # discounted_return += discount * (step_reward + llm_step_score)
+            discounted_return = self._compute_discounted_return(
+                future_rewards
+            )
 
             result = {
                 'step': step_data,
@@ -975,6 +1028,7 @@ class CrossEpisodeMemory:
             'success': success,
             'reward_mode': self.reward_mode,
             'use_env_reward_fallback': self.use_env_reward_fallback,
+            'terminal_step_penalty': self.terminal_step_penalty,
             'steps': [],
         }
 
@@ -1137,16 +1191,9 @@ class CrossEpisodeMemory:
             similarity = 0.3 * history_jaccard + 0.7 * state_jaccard
 
             future_rewards = metadata.get('future_rewards', [])
-            discounted_return = 0.0
-
-            for u, step_reward in enumerate(future_rewards):
-                try:
-                    step_reward = float(step_reward or 0)
-                except (TypeError, ValueError):
-                    step_reward = 0.0
-
-                discount = self.gamma ** u
-                discounted_return += discount * step_reward
+            discounted_return = self._compute_discounted_return(
+                future_rewards
+            )
 
             result = {
                 'step': step_data,

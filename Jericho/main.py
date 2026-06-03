@@ -148,8 +148,30 @@ def parse_args():
             'Use --no-use_env_reward_fallback for pure LLM/terminal rewards.'
         ),
     )
+    parser.add_argument(
+        '--terminal_step_penalty',
+        type=float,
+        default=0.0,
+        help=(
+            'Non-negative linear penalty coefficient used only with '
+            '--reward_mode terminal_only. A value of 0 disables the penalty. '
+            'At retrieval, return for step j becomes: discounted_return_j '
+            '- terminal_step_penalty * number_of_later_actions.'
+        ),
+    )
 
-    return parser.parse_args()
+    args = parser.parse_args()
+
+    if args.terminal_step_penalty < 0:
+        parser.error('--terminal_step_penalty must be >= 0.')
+
+    if args.terminal_step_penalty > 0 and args.reward_mode != 'terminal_only':
+        parser.error(
+            '--terminal_step_penalty > 0 is supported only with '
+            '--reward_mode terminal_only.'
+        )
+
+    return args
 
 
 if __name__ == "__main__":
